@@ -1,0 +1,12 @@
+.employee-list {
+    background-color: #f9f9f9;
+    padding: 20px;
+}
+
+.employee-item {
+    margin-bottom: 10px;
+}
+
+.employee-link {
+    color: #007bff;
+}

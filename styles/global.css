@@ -1,0 +1,86 @@
+/* Reset some default styles to start from a clean slate */
+body, h1, h2, p, ul, li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.header {
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.logo {
+    object-fit: cover;
+    border-radius: 50%;
+    height: 3rem;
+    width: 3rem;
+    padding: 10px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    margin-right: 20px;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #0095ff;
+}
+
+.page-title {
+    font-size: 2em;
+}
+
+.page-content {
+    padding: 20px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #fff;
+}
+
+.page-description {
+    font-size: 1em;
+    margin: 10px 0;
+}
+
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+    padding: 20px 20px;
+}

@@ -1,6 +1,13 @@
 .employee-list {
-    background-color: #f9f9f9;
     padding: 20px;
+}
+
+.new-employees {
+    margin: 35px 0;
+}
+
+.employee-list {
+    padding: 15px 20px;
 }
 
 .employee-item {

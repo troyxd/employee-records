@@ -4,33 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Employee records</title>
+    <link rel="stylesheet" type="text/css" href="../styles/global.css">
+    <link rel="stylesheet" type="text/css" href="../styles/homepage.css">
 </head>
 
 <body>
-    <main>
-        <header>
-            <img src="../images/logo.png" alt="App logo">
-            <h1>Employee records</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="employees.html">Employees</a></li>
-                </ul>
-            </nav>
-        </header>
-        <p>Employee records is a web application for managing employee records.</p>
-        <h2>Newest Employees</h2>
-        <ul>
-            <li>
-                <a href="employee_detail.html">John Doe</a>
-            </li>
-            <li>
-                <a href="employee_detail.html">John Doe</a>
-            </li>
+<header class="header">
+    <img class="logo" src="../images/logo.png" alt="App logo">
+    <h1 class="page-title">Employee records</h1>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="employees.html">Employees</a></li>
         </ul>
-    </main>
-    <footer>
-        Troy Swingler
-    </footer>
+    </nav>
+</header>
+<main class="page-content">
+    <p class="page-description">Employee records is a web application for managing employee records.</p>
+    <h2 class="section-title">Newest Employees</h2>
+    <ul class="employee-list">
+        <li class="employee-item">
+            <a class="employee-link" href="employee_detail.html">John Doe</a>
+        </li>
+        <li class="employee-item">
+            <a class="employee-link" href="employee_detail.html">Jane Smith</a>
+        </li>
+    </ul>
+</main>
+<footer class="page-footer">
+    Troy Swingler
+</footer>
 </body>
 </html>

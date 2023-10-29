@@ -1,0 +1,29 @@
+.employee-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 10px 25px;
+    margin: 20px auto 20px;
+}
+
+.id-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+}
+
+.employee-details {
+    flex-grow: 1;
+}
+
+.employee-details dt {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}

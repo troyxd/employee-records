@@ -1,0 +1,10 @@
+{
+    "name": "troy/projekt",
+    "authors": [
+        {
+            "name": "Troy Swingler",
+            "email": "swingtro@fit.cvut.cz"
+        }
+    ],
+    "require": {}
+}

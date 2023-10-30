@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Employee detail</title>
     <link rel="stylesheet" type="text/css" href="../styles/global.css">
+    <link rel="stylesheet" type="text/css" href="../styles/employee_detail.css">
 </head>
 
 <body>
@@ -17,34 +18,35 @@
         </nav>
     </header>
     <main class="page-content">
-        <h1>Employee detail</h1>
-        <dl>
-            <dt>ID Photo</dt>
-            <dd><img src="../images/johndoe.jpg" alt="John Doe"></dd>
-            <dt>Name</dt>
-            <dd>John Doe</dd>
-            <dt>Function</dt>
-            <dd>
+        <h1 class="page-title">Employee detail</h1>
+        <dl class="employee-details">
+            <dt class="term-idphoto">ID Photo</dt>
+            <dd><img class="id-photo" src="../images/johndoe.jpg" alt="John Doe"></dd>
+            <dt class="term-name">Name</dt>
+            <dd class="definition-name">John Doe</dd>
+            <dt class="term-function">Function</dt>
+            <dd class="definition-function">
                 <ul>
                     <li>Developer</li>
                     <li>Designer</li>
                 </ul>
             </dd>
-            <dt>Contact</dt>
-            <dd>
-                <dl>
+            <dt class="term-contact">Contact</dt>
+            <dd class="definition-contact">
+                <dl class="contact-info">
                     <dt>Phone number</dt>
-                    <dd><a href="tel:123456789">123456789</a></dd>
+                    <dd><a class="link-phone" href="tel:123456789">123456789</a></dd>
                     <dt>Email</dt>
-                    <dd><a href="mailto:johndoe@gmail.com">johndoe@gmail.com</a></dd>
+                    <dd><a class="link-email" href="mailto:johndoe@gmail.com">johndoe@gmail.com</a></dd>
                     <dt>Web page</dt>
-                    <dd><a href="www.johndoe.cz">www.johndoe.cz</a></dd>
+                    <dd><a class="link-website" href="
+                    www.johndoe.cz">www.johndoe.cz</a></dd>
                 </dl>
             </dd>
-            <dt>Accounts</dt>
-            <dd><a href="accounts.html">Accounts details</a></dd>
-            <dt>Description</dt>
-            <dd>
+            <dt class="term-accounts">Accounts</dt>
+            <dd class="def-accounts"><a href="accounts.html">Accounts details</a></dd>
+            <dt class="description-term">Description</dt>
+            <dd class="description-def">
                 <p>John Doe description Lorem ipsum dolor sit amet
                     consectetur adipisicing elit. Maxime mollitia, molestiae
                     quas vel sint commodi repudiandae consequuntur voluptatum

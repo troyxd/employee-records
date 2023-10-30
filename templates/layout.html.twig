@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    {% block stylesheets %}
+    <link rel="stylesheet" type="text/css" href="styles/global.css">
+    {% endblock %}
+</head>
+
+<body>
+{% block header %}
+<header class="header">
+    <img class="logo" src="../public/images/logo.png" alt="App logo">
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="employees.html">Employees</a></li>
+        </ul>
+    </nav>
+</header>
+{% endblock %}
+<main class="page-content">
+    {% block main %}{% endblock %}
+</main>
+<footer class="footer">Troy Swingler</footer>
+</body>
+
+</html>

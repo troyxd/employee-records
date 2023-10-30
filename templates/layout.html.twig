@@ -12,17 +12,17 @@
 <body>
 {% block header %}
 <header class="header">
-    <img class="logo" src="../public/images/logo.png" alt="App logo">
+    <img class="logo" src="images/logo.png" alt="App logo">
     <nav class="navbar">
         <ul class="nav-list">
-            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="employees.html">Employees</a></li>
+            <li class="nav-item"><a class="nav-link" href="/?page=index">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/?page=employees">Employees</a></li>
         </ul>
     </nav>
 </header>
 {% endblock %}
 <main class="page-content">
-    {% block main %}{% endblock %}
+    {% block content %}{% endblock %}
 </main>
 <footer class="footer">Troy Swingler</footer>
 </body>

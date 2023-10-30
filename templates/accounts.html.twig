@@ -1,0 +1,33 @@
+{% extends 'layout.html.twig' %}
+
+{% block title%}Employees list{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="styles/accounts.css">
+{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Employee Accounts</h1>
+    <section>
+        <table>
+            <thead>
+            <tr>
+                <th>Account Name</th>
+                <th>Account Type</th>
+                <th>Expiration Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{ for account in employee.accounts }}
+            <tr>
+                <td>{{ account.name }}</td>
+                <td>{{ account.type }}</td>
+                <td>{{ account.expirationDate }}</td>
+            </tr>
+            {{ endfor }}
+        </table>
+    </section>
+    <a href="/?page=employee_detail&id={{ employee.id }}"><button>Back</button></a>
+{% endblock %}
+

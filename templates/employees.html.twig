@@ -1,0 +1,47 @@
+{% extends 'layout.html.twig' %}
+
+{% block title%}Employees list{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="styles/employees.css">
+{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Employees</h1>
+    <p class="page-description">List and search employees</p>
+    <section class="search">
+    <!-- Placeholder for search form (to be implemented later) -->
+    </section>
+    <section class="section-employees">
+        <h2>Employees list</h2>
+        <ul>
+            {% for employee in employees %}
+            <li class="employee-container">
+                <img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.alt }}">
+                <dl class="employee-details">
+                    <dt>Name</dt>
+                    <dd>{{ employee.name }}</dd>
+                    <dt>Function</dt>
+                    <dd>
+                        <ul>
+                            {% for function in employee.functions %}
+                            <li>{{ function }}</li>
+                            {% endfor %}
+                        </ul>
+                    </dd>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
+                    <dt>Detail</dt>
+                    <dd><a href="/?page=employee_detail&id={{ employee.id }}">Detail</a></dd>
+                </dl>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}
+
+{% block footer %}
+    {{ parent() }}
+    <footer class="footer">Troy Swingler</footer>
+{% endblock %}

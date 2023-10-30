@@ -1,0 +1,44 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Employee detail{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" type="text/css" href="styles/employee_detail.css">
+{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Employee detail</h1>
+<dl class="employee-details">
+    <dt class="term-idphoto">ID Photo</dt>
+    <dd><img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.alt }}"></dd>
+    <dt class="term-name">Name</dt>
+    <dd class="definition-name">{{ employee.name }}</dd>
+    <dt class="term-function">Function</dt>
+    <dd class="definition-function">
+        <ul>
+            {% for function in employee.functions %}
+                <li>{{ function }}</li>
+            {% endfor %}
+        </ul>
+    </dd>
+    <dt class="term-contact">Contact</dt>
+    <dd class="definition-contact">
+        <dl class="contact-info">
+            <dt>Phone number</dt>
+            <dd><a class="link-phone" href="tel:{{ employee.phoneNumber }}">{{ employee.phoneNumber }}</a></dd>
+            <dt>Email</dt>
+            <dd><a class="link-email" href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
+            <dt>Web page</dt>
+            <dd><a class="link-website" href="{{ employee.webpage }}">{{ employee.webpage }}</a></dd>
+        </dl>
+    </dd>
+    <dt class="term-accounts">Accounts</dt>
+    <dd class="def-accounts"><a href="/?page=accounts&id={{ employee.id }}">Accounts details</a></dd>
+    <dt class="description-term">Description</dt>
+    <dd class="description-def">
+        <p>{{ employee.descrtiption }}</p>
+    </dd>
+</dl>
+<a href="/?page=employee_detail&id={{ employee.id }}"><button>Back</button></a>
+{% endblock %}

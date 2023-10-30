@@ -6,5 +6,7 @@
             "email": "swingtro@fit.cvut.cz"
         }
     ],
-    "require": {}
+    "require": {
+        "twig/twig": "^3.0"
+    }
 }

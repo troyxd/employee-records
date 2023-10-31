@@ -19,13 +19,13 @@
             </tr>
             </thead>
             <tbody>
-            {{ for account in employee.accounts }}
+            {% for account in employee.accounts %}
             <tr>
                 <td>{{ account.name }}</td>
                 <td>{{ account.type }}</td>
                 <td>{{ account.expirationDate }}</td>
             </tr>
-            {{ endfor }}
+            {% endfor %}
         </table>
     </section>
     <a href="/?page=employee_detail&id={{ employee.id }}"><button>Back</button></a>

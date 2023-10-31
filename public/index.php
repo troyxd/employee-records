@@ -1,18 +1,9 @@
 <?php
 
-use App\{Model\Database, Router};
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
+use App\Kernel;
 
-require_once __DIR__.'/../vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 
-$loader = new FilesystemLoader(__DIR__.'/../templates');
-$twig = new Environment($loader);
-
-$database = new Database();
-$router = new Router($twig, $database);
-
-$page = $_GET['page'] ?? 'index';
-$id = $_GET['id'] ?? null;
-
-echo $router->process($page, $id);
+return function (array $context) {
+    return new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+};

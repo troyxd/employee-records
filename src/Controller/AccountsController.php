@@ -13,10 +13,9 @@ class AccountsController extends AbstractController
 {
     #[Template('accounts.html.twig')]
     #[Route('/accounts/{id}', name: 'employee_accounts')]
-    public function list(EntityManagerInterface $entityManager, int $employeeId): array
+    public function list(EntityManagerInterface $entityManager, int $id): array
     {
-        // find all accounts where employee_id = $id
-        $accounts = $entityManager->getRepository(Account::class)->findBy(['employee_id' => $employeeId]);
+        $accounts = $entityManager->getRepository(Account::class)->findBy(['employee_id' => $id]);
         return [
             'accounts' => $accounts
         ];

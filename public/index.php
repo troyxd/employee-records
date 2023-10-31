@@ -1,21 +1,18 @@
 <?php
+
+use App\{Model\Database, Router};
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+
 require_once __DIR__.'/../vendor/autoload.php';
 
-$loader = new \Twig\Loader\FilesystemLoader(__DIR__.'/../templates');
-$twig = new \Twig\Environment($loader);
+$loader = new FilesystemLoader(__DIR__.'/../templates');
+$twig = new Environment($loader);
+
+$database = new Database();
+$router = new Router($twig, $database);
 
 $page = $_GET['page'] ?? 'index';
+$id = $_GET['id'] ?? null;
 
-switch ($page) {
-    case 'index':
-    case 'accounts':
-    case 'employees':
-    case 'employee_detail':
-    break;
-    default:
-        $page = 'error';
-        break;
-}
-
-$template = $twig->load("$page.html");
-echo $template->render();
+echo $router->process($page, $id);

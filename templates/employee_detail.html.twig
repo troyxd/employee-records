@@ -29,8 +29,10 @@
             <dd><a class="link-phone" href="tel:{{ employee.phoneNumber }}">{{ employee.phoneNumber }}</a></dd>
             <dt>Email</dt>
             <dd><a class="link-email" href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
+            {% if employee.webpage is not null %}
             <dt>Web page</dt>
             <dd><a class="link-website" href="{{ employee.webpage }}">{{ employee.webpage }}</a></dd>
+            {% endif %}
         </dl>
     </dd>
     <dt class="term-accounts">Accounts</dt>

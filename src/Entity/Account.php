@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\AccountRepository;
+use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -14,17 +15,18 @@ class Account
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 100, nullable: false)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 100, nullable: false)]
     private ?string $type = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTimeInterface $expirationDate = null;
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: false)]
+    private ?DateTimeInterface $expirationDate = null;
 
-    #[ORM\Column]
-    private ?int $employee_id = null;
+    #[ORM\ManyToOne(inversedBy: 'accounts')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Employee $employee = null;
 
     public function getId(): ?int
     {
@@ -55,26 +57,26 @@ class Account
         return $this;
     }
 
-    public function getExpirationDate(): ?\DateTimeInterface
+    public function getExpirationDate(): ?DateTimeInterface
     {
         return $this->expirationDate;
     }
 
-    public function setExpirationDate(\DateTimeInterface $expirationDate): static
+    public function setExpirationDate(DateTimeInterface $expirationDate): static
     {
         $this->expirationDate = $expirationDate;
 
         return $this;
     }
 
-    public function getEmployeeId(): ?int
+    public function getEmployee(): ?Employee
     {
-        return $this->employee_id;
+        return $this->employee;
     }
 
-    public function setEmployeeId(int $employee_id): static
+    public function setEmployee(?Employee $employee): static
     {
-        $this->employee_id = $employee_id;
+        $this->employee = $employee;
 
         return $this;
     }

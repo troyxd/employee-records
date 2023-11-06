@@ -16,10 +16,10 @@ class Account
     private ?int $id = null;
 
     #[ORM\Column(length: 100, nullable: false)]
-    private ?string $name = null;
+    private ?string $username = null;
 
     #[ORM\Column(length: 100, nullable: false)]
-    private ?string $type = null;
+    private ?string $password = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: false)]
     private ?DateTimeInterface $expirationDate = null;
@@ -33,26 +33,26 @@ class Account
         return $this->id;
     }
 
-    public function getName(): ?string
+    public function getUsername(): ?string
     {
-        return $this->name;
+        return $this->username;
     }
 
-    public function setName(string $name): static
+    public function setUsername(string $username): static
     {
-        $this->name = $name;
+        $this->username = $username;
 
         return $this;
     }
 
-    public function getType(): ?string
+    public function getPassword(): ?string
     {
-        return $this->type;
+        return $this->password;
     }
 
-    public function setType(string $type): static
+    public function setPassword(string $password): static
     {
-        $this->type = $type;
+        $this->password = $password;
 
         return $this;
     }

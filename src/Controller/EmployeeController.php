@@ -2,29 +2,35 @@
 
 namespace App\Controller;
 
-use Doctrine\ORM\EntityManagerInterface;
+use App\Repository\EmployeeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 class EmployeeController extends AbstractController
 {
-    #[Template('employees.html.twig')]
+    public function __construct(
+        private EmployeeRepository $employeeRepository
+    ) {}
+
     #[Route('/employees', name: 'employee_list')]
-    public function list(EntityManagerInterface $entityManager): array
+    public function list(): Response
     {
-        $employees = $entityManager->getRepository(Employee::class)->findAll();
-        return [
+        $employees = $this->employeeRepository->findAll();
+        $template = 'employees.html.twig';
+        return $this->render($template, [
             'employees' => $employees
-        ];
+        ]);
+
     }
 
-    #[Template('employee_detail.html.twig')]
     #[Route('/{id}', name: 'employee_detail', requirements: ['id' => '\d+'])]
-    public function detail(EntityManagerInterface $entityManager, int $id): array
+    public function detail(int $id): Response
     {
-        return [
-            'employee' => $entityManager->getRepository(Employee::class)->find($id)
-        ];
+        $employee = $this->employeeRepository->find($id);
+        $template = 'employee.html.twig';
+        return $this->render($template, [
+            'employee' => $employee
+        ]);
     }
 }

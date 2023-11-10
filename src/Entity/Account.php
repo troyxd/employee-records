@@ -62,6 +62,10 @@ class Account
         return $this->expirationDate;
     }
 
+    public function getFormatedExpirationDate(): string {
+        return $this->expirationDate->format('d.m.Y');
+    }
+
     public function setExpirationDate(DateTimeInterface $expirationDate): static
     {
         $this->expirationDate = $expirationDate;

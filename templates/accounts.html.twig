@@ -4,7 +4,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" type="text/css" href="styles/accounts.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('styles/accounts.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -13,17 +13,17 @@
         <table>
             <thead>
             <tr>
-                <th>Account Name</th>
-                <th>Account Type</th>
+                <th>Username</th>
+                <th>Password</th>
                 <th>Expiration Date</th>
             </tr>
             </thead>
             <tbody>
             {% for account in employee.accounts %}
             <tr>
-                <td>{{ account.name }}</td>
-                <td>{{ account.type }}</td>
-                <td>{{ account.expirationDate }}</td>
+                <td>{{ account.username }}</td>
+                <td>{{ account.password }}</td>
+                <td>{{ account.getFormatedExpirationDate() }}</td>
             </tr>
             {% endfor %}
         </table>

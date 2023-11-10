@@ -33,4 +33,14 @@ class EmployeeController extends AbstractController
             'employee' => $employee
         ]);
     }
+
+    #[Route('/{id}/accounts', name: 'employee_accounts', requirements: ['id' => '\d+'])]
+    public function listAccounts(int $id): Response
+    {
+        $employee = $this->employeeRepository->find($id);
+        $template = 'accounts.html.twig';
+        return $this->render($template, [
+            'employee' => $employee
+        ]);
+    }
 }

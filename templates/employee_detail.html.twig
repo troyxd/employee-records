@@ -11,7 +11,7 @@
 <h1 class="page-title">Employee detail</h1>
 <dl class="employee-details">
     <dt class="term-idphoto">ID Photo</dt>
-    <dd><img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.alt }}"></dd>
+    <dd><img class="id-photo" src="{{ asset(employee.photo) }}" alt="{{ employee.alt }}"></dd>
     <dt class="term-name">Name</dt>
     <dd class="definition-name">{{ employee.name }}</dd>
     <dt class="term-function">Function</dt>

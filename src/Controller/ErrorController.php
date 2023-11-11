@@ -8,11 +8,9 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ErrorController extends AbstractController
 {
-    #[Route('/error', name: 'app_error')]
+    #[Route('/error', name: '404_error')]
     public function index(): Response
     {
-        return $this->render('error.html.twig', [
-            'controller_name' => 'ErrorController',
-        ]);
+        return $this->render('error404.html.twig');
     }
 }

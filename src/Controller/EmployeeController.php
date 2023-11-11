@@ -30,7 +30,7 @@ class EmployeeController extends AbstractController
     {
         $employee = $this->employeeRepository->find($id);
         if ($employee === null) {
-            // todo redirect to error page
+            return $this->redirectToRoute('404_error');
         }
         $template = 'employee_detail.html.twig';
         return $this->render($template, [
@@ -54,7 +54,7 @@ class EmployeeController extends AbstractController
     {
         $employee = $this->employeeRepository->find($id);
         if ($employee === null) {
-            // todo redirect to error page
+            return $this->redirectToRoute('404_error');
         }
         $template = 'accounts.html.twig';
         return $this->render($template, [

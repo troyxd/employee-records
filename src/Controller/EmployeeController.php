@@ -76,6 +76,7 @@ class EmployeeController extends AbstractController
             $employee = $form->getData();
             $this->entityManager->persist($employee);
             $this->entityManager->flush();
+            return $this->redirectToRoute('employee_list');
         }
 
         return $this->render('new_employee.html.twig', [

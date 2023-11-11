@@ -14,7 +14,7 @@
         <ul class="employee-list">
             {% for employee in employees %}
                 <li class="employee-item">
-                    <a class="employee-link" href="/?page=employee_detail&id={{ employee.id }}">{{ employee.name }}</a>
+                    <a class="employee-link" href="{{ path('employee_detail', {id: employee.id}) }}">{{ employee.name }}</a>
                 </li>
             {% endfor %}
         </ul>

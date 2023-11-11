@@ -28,6 +28,6 @@
             {% endfor %}
         </table>
     </section>
-    <a href="/?page=employee_detail&id={{ employee.id }}"><button>Back</button></a>
+    <a href="{{ path('employee_detail', {id: employee.id}) }}"><button>Back</button></a>
 {% endblock %}
 

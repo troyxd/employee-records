@@ -17,8 +17,8 @@
     <dt class="term-function">Function</dt>
     <dd class="definition-function">
         <ul>
-            {% for function in employee.functions %}
-                <li>{{ function }}</li>
+            {% for role in employee.roles %}
+                <li>{{ role.name }}</li>
             {% endfor %}
         </ul>
     </dd>
@@ -36,7 +36,7 @@
         </dl>
     </dd>
     <dt class="term-accounts">Accounts</dt>
-    <dd class="def-accounts"><a href="/?page=accounts&id={{ employee.id }}">Accounts details</a></dd>
+    <dd class="def-accounts"><a href="{{ path('employee_accounts', {id: employee.id}) }}">Accounts details</a></dd>
     <dt class="description-term">Description</dt>
     <dd class="description-def">
         <p>{{ employee.description }}</p>

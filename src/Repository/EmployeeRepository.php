@@ -45,4 +45,17 @@ class EmployeeRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    /**
+     * @param int $amount
+     * @return Employee[] Returns an array of most recent Employee objects
+     */
+    public function findNewestEmployees(int $amount): array
+    {
+        return $this->createQueryBuilder('e')
+            ->orderBy('e.id', 'DESC')
+            ->setMaxResults($amount)
+            ->getQuery()
+            ->getResult();
+    }
 }

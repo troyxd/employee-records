@@ -6,6 +6,7 @@ use App\Repository\AccountRepository;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: AccountRepository::class)]
 class Account
@@ -15,12 +16,24 @@ class Account
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100, nullable: false)]
+    #[Assert\NotBlank(message: 'The username cannot be blank.')]
+    #[Assert\Length(min: 3, max: 50)]
+    #[Assert\NoSuspiciousCharacters]
+    #[ORM\Column(length: 50, nullable: false)]
     private ?string $username = null;
 
+    #[Assert\NotBlank(message: 'The password cannot be blank.')]
+    #[Assert\Length(min: 8, max: 100)]
+    #[Assert\PasswordStrength(
+        minScore: PasswordStrength::MEDIUM,
+    )]
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $password = null;
 
+    #[Assert\NotBlank(message: 'The expiration date cannot be blank.')]
+    #[Assert\Date(
+        message: 'Date must be in the format YYYY-MM-DD.',
+    )]
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: false)]
     private ?DateTimeInterface $expirationDate = null;
 

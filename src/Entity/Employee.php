@@ -17,21 +17,60 @@ class Employee
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank(message: 'Name cannot be blank.')]
+    #[Assert\Length(
+        min: 3,
+        max: 100,
+        minMessage: 'Name must be at least {{ limit }} characters long.',
+        maxMessage: 'Name cannot be longer than {{ limit }} characters long.'
+    )]
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $name = null;
 
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $photo = null;
 
+    #[Assert\NotBlank(message: 'Email cannot be blank.')]
+    #[Assert\Email(
+        message: '"{{ value }}" is not a valid email.',
+        mode: 'html5-allow-no-tld'
+    )]
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $email = null;
 
+    #[Assert\NotBlank(message: 'Phone number cannot be blank.')]
+    #[Assert\Length(
+        min: 9,
+        max: 13,
+        minMessage: 'Phone number must be at least {{ limit }} characters long.',
+        maxMessage: 'Phone number cannot be longer than {{ limit }} characters long.'
+    )]
+    #[Assert\Regex(
+        pattern: '/^(\+420)?[\s]?[0-9]{3}[\s]?[0-9]{3}[\s]?[0-9]{3}$/',
+        message: '{{ value }} is not a valid CZ phone number. Valid format is +420 123 456 789 or 123 456 789.'
+    )]
     #[ORM\Column(length: 20, nullable: false)]
     private ?string $phoneNumber = null;
 
+    #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
+    #[Assert\Url(
+        message: '"{{ value }}" is not a valid URL.',
+        relativeProtocol: true,
+    )]
+    #[Assert\Length(
+        max: 100,
+        maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'
+    )]
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $webpage = null;
 
+    #[Assert\NotBlank(message: 'Description cannot be blank.')]
+    #[Assert\Length(
+        min: 10,
+        max: 1000,
+        minMessage: 'Description must be at least {{ limit }} characters long.',
+        maxMessage: 'Description cannot be longer than {{ limit }} characters long.',
+    )]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 

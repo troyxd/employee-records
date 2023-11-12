@@ -80,7 +80,7 @@ class EmployeeController extends AbstractController
         }
 
         return $this->render('new_employee.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 }

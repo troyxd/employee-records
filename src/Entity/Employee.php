@@ -54,7 +54,7 @@ class Employee
 
     #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
     #[Assert\Url(
-        message: '"{{ value }}" is not a valid URL.',
+        message: '"{{ value }}" is not a valid URL. Valid format is https://example.com.',
         relativeProtocol: true,
     )]
     #[Assert\Length(

@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EmployeeRepository::class)]
 class Employee
@@ -21,9 +22,6 @@ class Employee
 
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $photo = null;
-
-    #[ORM\Column(length: 100, nullable: false)]
-    private ?string $alt = null;
 
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $email = null;
@@ -74,18 +72,6 @@ class Employee
     public function setPhoto(string $photo): static
     {
         $this->photo = $photo;
-
-        return $this;
-    }
-
-    public function getAlt(): ?string
-    {
-        return $this->alt;
-    }
-
-    public function setAlt(string $alt): static
-    {
-        $this->alt = $alt;
 
         return $this;
     }

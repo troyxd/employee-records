@@ -15,7 +15,6 @@ class EmployeeType extends AbstractType
         $builder
             ->add('name')
             ->add('photo')
-            ->add('alt')
             ->add('email')
             ->add('phoneNumber')
             ->add('webpage')

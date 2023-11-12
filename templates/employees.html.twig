@@ -18,7 +18,7 @@
         <ul>
             {% for employee in employees %}
             <li class="employee-container">
-                <img class="id-photo" src="{{ asset(employee.photo) }}" alt="{{ employee.alt }}">
+                <img class="id-photo" src="{{ asset(employee.photo) }}" alt="{{ employee.name }}">
                 <dl class="employee-details">
                     <dt>Name</dt>
                     <dd>{{ employee.name }}</dd>

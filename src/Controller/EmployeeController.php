@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\Repository\EmployeeRepository;
 use App\Entity\Employee;
+use App\Entity\Account;
 use App\Form\EmployeeType;
+use App\Form\AccountType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -67,7 +69,7 @@ class EmployeeController extends AbstractController
     }
 
     #[Route('/employees/new', name: 'employee_new')]
-    public function new(Request $request): Response
+    public function createNewEmployee(Request $request): Response
     {
         $employee = new Employee();
         $form = $this->createForm(EmployeeType::class, $employee);
@@ -110,4 +112,31 @@ class EmployeeController extends AbstractController
             'employee' => $employee
         ]);
     }
+
+    #[Route('/employees/{id}/edit', name: 'employee_edit', requirements: ['id' => '\d+'])]
+    public function editEmployeeDetails(Request $request, int $id): Response
+    {
+        $employee = $this->employeeRepository->find($id);
+        if ($employee === null) {
+            return $this->redirectToRoute('404_error');
+        }
+
+        $form = $this->createForm(EmployeeType::class, $employee);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $employee = $form->getData();
+            $this->entityManager->persist($employee);
+            $this->entityManager->flush();
+            return $this->redirectToRoute('employee_detail', [
+                'id' => $id
+            ]);
+        }
+
+        return $this->render('edit_employee.html.twig', [
+            'form' => $form,
+            'employee' => $employee
+        ]);
+    }
+
 }

@@ -25,14 +25,19 @@ class Account
     #[Assert\NotBlank(message: 'The password cannot be blank.')]
     #[Assert\Length(min: 8, max: 100)]
     #[Assert\PasswordStrength(
-        minScore: PasswordStrength::MEDIUM,
+        minScore: 2,
     )]
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $password = null;
 
     #[Assert\NotBlank(message: 'The expiration date cannot be blank.')]
-    #[Assert\Date(
+    #[Assert\Type(
+        type: 'DateTimeInterface',
         message: 'Date must be in the format YYYY-MM-DD.',
+    )]
+    #[Assert\GreaterThan(
+        value: 'today',
+        message: 'The expiration date must be in the future.',
     )]
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: false)]
     private ?DateTimeInterface $expirationDate = null;

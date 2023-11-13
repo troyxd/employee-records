@@ -7,7 +7,7 @@
 table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid #ccc;
+    /*border: 1px solid #ccc;*/
     margin-bottom: 20px;
     overflow-x: auto;
 }
@@ -18,12 +18,35 @@ th {
     padding: 8px;
 }
 
-tr {
-    border-bottom: 1px solid #ccc;
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Even row background color */
 }
 
-tr:nth-child(even) {
-    background-color: #f2f2f2;
+table tbody tr:hover {
+    background-color: #e0e0e0; /* Hovered row background color */
+}
+
+.edit-icon>a::before {
+    content: "\270D";
+    visibility: hidden;
+    font-size: 1.5em;
+}
+
+.edit-icon>a {
+    visibility: hidden;
+    text-decoration: none;
+    color: black;
+}
+
+.edit-icon {
+    padding: 0;
+    text-align: center;
+    background-color: white;
+}
+
+/* Display the edit icon on row hover */
+table tbody tr:hover a, table tbody tr:hover a::before {
+    visibility: visible;
 }
 
 td {
@@ -37,7 +60,7 @@ td {
     }
 }
 
-button {
+.page-content>a {
     background-color: #007bff;
     color: #fff;
     border: none;

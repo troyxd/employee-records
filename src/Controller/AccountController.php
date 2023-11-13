@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\AccountRepository;
+use App\Form\AccountType;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Doctrine\ORM\EntityManagerInterface;
+
+class AccountController extends AbstractController
+{
+    public function __construct(
+        private AccountRepository $accountRepository,
+        private EntityManagerInterface $entityManager
+    ) {}
+
+    #[Route('/accounts/{id}/edit', name: 'account_edit', requirements: ['id' => '\d+'])]
+    public function editAccount(Request $request, int $id): Response
+    {
+        $account = $this->accountRepository->find($id);
+        if ($account === null) {
+            return $this->redirectToRoute('404_error');
+        }
+
+        $form = $this->createForm(AccountType::class, $account);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $account = $form->getData();
+            $this->entityManager->persist($account);
+            $this->entityManager->flush();
+            return $this->redirectToRoute('employee_accounts', [
+                'id' => $account->getEmployee()->getId()
+            ]);
+        }
+
+        return $this->render('edit_account.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+}

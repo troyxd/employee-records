@@ -83,4 +83,31 @@ class EmployeeController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('/employees/{id}/acccounts/new', name: 'account_new', requirements: ['id' => '\d+'])]
+    public function createNewEmployeeAccount(Request $request, int $id): Response
+    {
+        $employee = $this->employeeRepository->find($id);
+        if ($employee === null) {
+            return $this->redirectToRoute('404_error');
+        }
+
+        $account = (new Account())->setEmployee($employee);
+        $form = $this->createForm(AccountType::class, $account);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $account = $form->getData();
+            $this->entityManager->persist($account);
+            $this->entityManager->flush();
+            return $this->redirectToRoute('employee_accounts', [
+                'id' => $id
+            ]);
+        }
+
+        return $this->render('new_account.html.twig', [
+            'form' => $form,
+            'employee' => $employee
+        ]);
+    }
 }

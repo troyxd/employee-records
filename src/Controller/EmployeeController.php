@@ -135,7 +135,6 @@ class EmployeeController extends AbstractController
 
         return $this->render('edit_employee.html.twig', [
             'form' => $form,
-            'employee' => $employee
         ]);
     }
 

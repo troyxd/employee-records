@@ -10,11 +10,11 @@
 {% block content %}
 <h1 class="page-title">Employee detail</h1>
 <dl class="employee-details">
-    <dt class="term-idphoto">ID Photo</dt>
+    <dt class="term-idphoto hidden-term">ID Photo</dt>
     <dd><img class="id-photo" src="{{ asset(employee.photo) }}" alt="{{ employee.name }}"></dd>
-    <dt class="term-name">Name</dt>
+    <dt class="term-name hidden-term">Name</dt>
     <dd class="definition-name">{{ employee.name }}</dd>
-    <dt class="term-function">Function</dt>
+    <dt class="term-function hidden-term">Function</dt>
     <dd class="definition-function">
         <ul>
             {% for role in employee.roles %}
@@ -35,10 +35,10 @@
             {% endif %}
         </dl>
     </dd>
-    <dt class="term-accounts">Accounts</dt>
-    <dd class="def-accounts"><a href="{{ path('employee_accounts', {id: employee.id}) }}">Accounts details</a></dd>
-    <dt class="term-edit">Edit</dt>
-    <dd class="def-edit"><a href="{{ path('employee_edit', {id: employee.id}) }}">Edit</a></dd>
+    <dt class="term-accounts hidden-term">Accounts</dt>
+    <dd class="def-link"><a href="{{ path('employee_accounts', {id: employee.id}) }}">Employee accounts</a></dd>
+    <dt class="term-edit hidden-term">Edit</dt>
+    <dd class="def-link"><a href="{{ path('employee_edit', {id: employee.id}) }}">Edit employee</a></dd>
     <dt class="description-term">Description</dt>
     <dd class="description-def">
         <p>{{ employee.description }}</p>

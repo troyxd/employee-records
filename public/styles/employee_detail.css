@@ -8,9 +8,10 @@
     position: relative;
 }
 
-.term-idphoto {
+.hidden-term {
     display: none;
 }
+
 .id-photo {
     width: 180px;
     height: 180px;
@@ -33,16 +34,9 @@
     margin-left: 200px;
 }
 
-.term-name {
-    display: none;
-}
 .definition-name {
     font-size: 24px;
     font-weight: bold;
-}
-
-.term-function {
-    display: none;
 }
 
 .definition-function ul {
@@ -93,18 +87,19 @@
     display: none;
 }
 
-.def-accounts {
+.def-link {
+    margin: 3px 3px;
     padding: 3px 0;
 }
 
-.def-accounts a {
+.def-link a {
     color: black;
     text-decoration: none;
     border: 1px solid #ccc;
     padding: 2px 2px;
 }
 
-.def-accounts a:hover {
+.def-link a:hover {
     color: #007bff;
     border: 3px solid #ccc;
 

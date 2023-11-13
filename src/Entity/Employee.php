@@ -53,10 +53,6 @@ class Employee
     private ?string $phoneNumber = null;
 
     #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
-    #[Assert\Url(
-        message: '"{{ value }}" is not a valid URL. Valid format is https://example.com.',
-        relativeProtocol: true,
-    )]
     #[Assert\Length(
         max: 100,
         maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'

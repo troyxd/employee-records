@@ -40,12 +40,26 @@
 }
 
 .definition-function ul {
-    margin-left: 20px;
+    margin-left: 10px;
+}
+
+.definition-function ul li {
+    margin-left: 10px;
+    padding: 3px 0;
+}
+
+.term-contact {
+    padding: 0 5px;
 }
 
 .definition-contact {
     padding-top: 0;
     padding-bottom: 0;
+}
+
+.contact-info {
+    margin: 0;
+    padding: 0;
 }
 
 .contact-info a {
@@ -75,7 +89,7 @@
 }
 
 .link-email:before {
-    content: '\2709';
+    content: '\1F4E7';
 }
 
 .link-website:before {
@@ -102,7 +116,11 @@
 .def-link a:hover {
     color: #007bff;
     border: 3px solid #ccc;
+}
 
+#edit_employee::after {
+    content: '\270D';
+    padding: 0 2px;
 }
 
 .description-term {

@@ -11,7 +11,7 @@
 <h1 class="page-title">Employee detail</h1>
 <dl class="employee-details">
     <dt class="term-idphoto hidden-term">ID Photo</dt>
-    <dd><img class="id-photo" src="{{ asset(employee.photo) }}" alt="{{ employee.name }}"></dd>
+    <dd><img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.name }}"></dd>
     <dt class="term-name hidden-term">Name</dt>
     <dd class="definition-name">{{ employee.name }}</dd>
     <dt class="term-function hidden-term">Function</dt>
@@ -38,7 +38,7 @@
     <dt class="term-accounts hidden-term">Accounts</dt>
     <dd class="def-link"><a href="{{ path('employee_accounts', {id: employee.id}) }}">Employee accounts</a></dd>
     <dt class="term-edit hidden-term">Edit</dt>
-    <dd class="def-link"><a href="{{ path('employee_edit', {id: employee.id}) }}">Edit employee ✍</a></dd>
+    <dd class="def-link"><a id="edit_employee" href="{{ path('employee_edit', {id: employee.id}) }}">Edit employee</a></dd>
     <dt class="description-term">Description</dt>
     <dd class="description-def">
         <p>{{ employee.description }}</p>

@@ -27,7 +27,12 @@ class Employee
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 100, nullable: false)]
+    #[Assert\NotBlank(message: 'Photo url cannot be blank.')]
+    #[Assert\Url(
+        message: '{{ value }} must be a valid URL.',
+        protocols: ['http', 'https', 'ftp']
+    )]
+    #[ORM\Column(length: 255, nullable: false)]
     private ?string $photo = null;
 
     #[Assert\NotBlank(message: 'Email cannot be blank.')]
@@ -52,7 +57,6 @@ class Employee
     #[ORM\Column(length: 20, nullable: false)]
     private ?string $phoneNumber = null;
 
-    #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
     #[Assert\Length(
         max: 100,
         maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'

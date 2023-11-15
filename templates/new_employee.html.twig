@@ -1,10 +1,58 @@
 {% extends 'layout.html.twig' %}
 
-{% block title %}Create a new Employee{% endblock %}
+{% block title %}Crate new employee{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/employee_form.css') }}">
+{% endblock %}
 
 {% block content %}
-    <h1>Create new employee</h1>
-    {{ form(form) }}
+    <div class="employee-form">
+        <h1 class="page-title">Crete new employee</h1>
+        {{ form_start(form) }}
 
+        <div class="form-group">
+            {{ form_label(form.name, 'Full name', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.photo, 'Photo URL', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.photo, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.phoneNumber, 'Phone number', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.phoneNumber, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.webpage, 'Webpage', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.webpage, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.roles, 'Roles', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.roles, {'attr': {'class': 'form-check'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary'}}) }}
+        </div>
+
+        {{ form_end(form) }}
+    </div>
 {% endblock %}
+
 

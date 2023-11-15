@@ -34,7 +34,7 @@ class EmployeeType extends AbstractType
                 'by_reference' => false,
                 'multiple' => true,
                 'expanded' => true,
-                'required' => false,
+                'required' => true,
             ])
             ->add('description', TextareaType::class)
             ->add('save', SubmitType::class);

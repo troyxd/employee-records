@@ -2,8 +2,12 @@
 
 {% block title %}Create new account{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
 {% block content %}
-    <h1>Create new account</h1>
+    <h1 class="page-title">Create new account</h1>
 
     {{ form_start(form) }}
         {{ form_widget(form) }}

@@ -2,8 +2,12 @@
 
 {% block title %}Edit account{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+
 {% block content %}
-    <h1>Edit account</h1>
+    <h1 class="page-title">Edit account</h1>
 
     {{ form_start(form) }}
         {{ form_widget(form) }}

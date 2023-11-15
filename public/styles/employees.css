@@ -1,3 +1,20 @@
+#new-link {
+    background-color: #3498db;
+    font-size: 1.2em;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+#new-link:hover {
+    background-color: #2980b9;
+}
+
 .section-employees {
     margin: 35px 0;
     display: flex;

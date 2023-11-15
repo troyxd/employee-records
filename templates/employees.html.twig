@@ -15,6 +15,7 @@
     </section>
     <section class="section-employees">
         <h2>Employees list</h2>
+        <a id="new-link" href="{{ path('employee_new') }}">Create new employee</a>
         <ul>
             {% for employee in employees %}
             <li class="employee-container">

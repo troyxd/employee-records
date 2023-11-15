@@ -1,13 +1,17 @@
 .page-title {
     text-align: center;
-    font-size: 24px;
     margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.5em;
+    margin: 10px 0;
+    align-self: flex-start;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    /*border: 1px solid #ccc;*/
     margin-bottom: 20px;
     overflow-x: auto;
 }
@@ -19,11 +23,11 @@ th {
 }
 
 table tbody tr:nth-child(even) {
-    background-color: #f9f9f9; /* Even row background color */
+    background-color: #f9f9f9;
 }
 
 table tbody tr:hover {
-    background-color: #e0e0e0; /* Hovered row background color */
+    background-color: #e0e0e0;
 }
 
 .edit-icon>a::before {
@@ -44,7 +48,6 @@ table tbody tr:hover {
     background-color: white;
 }
 
-/* Display the edit icon on row hover */
 table tbody tr:hover a, table tbody tr:hover a::before {
     visibility: visible;
 }
@@ -62,13 +65,13 @@ td {
 
 .page-content>a {
     background-color: #007bff;
+    font-size: 1.2em;
     color: #fff;
     border: none;
     padding: 10px 20px;
     text-align: center;
     text-decoration: none;
     display: inline-block;
-    font-size: 16px;
     margin: 20px 0;
     cursor: pointer;
 }

@@ -10,26 +10,30 @@
 {% block content %}
     <h1 class="page-title">Employee Accounts</h1>
     <section>
-        <table>
-            <thead>
-            <tr>
-                <th>Username</th>
-                <th>Password</th>
-                <th>Expiration Date</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for account in employee.accounts %}
-            <tr>
-                <td>{{ account.username }}</td>
-                <td>{{ account.password }}</td>
-                <td>{{ account.getFormatedExpirationDate() }}</td>
-                <td class="edit-icon"><a href="{{ path('account_edit', {id: account.id}) }}">Edit</a></td>
-            </tr>
-            {% endfor %}
-        </table>
+        {% if employee.accounts|length == 0 %}
+            <p>No accounts found.</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Expiration Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for account in employee.accounts %}
+                    <tr>
+                        <td>{{ account.username }}</td>
+                        <td>{{ account.password }}</td>
+                        <td>{{ account.getFormatedExpirationDate() }}</td>
+                        <td class="edit-icon"><a href="{{ path('account_edit', {id: account.id}) }}">Edit</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
     </section>
-    <a href="{{ path('employee_detail', {id: employee.id}) }}">Back</a>
     <a href="{{ path('account_new', {id: employee.id}) }}">Create New Account</a>
 {% endblock %}
 

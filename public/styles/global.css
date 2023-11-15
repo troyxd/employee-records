@@ -5,6 +5,16 @@ body, h1, h2, p, ul, li {
     border: 0;
 }
 
+h1 {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 2em;
+    font-weight: bold;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #ffffff;
@@ -23,6 +33,7 @@ body {
     justify-content: flex-start;
     padding: 10px 20px;
     font-weight: bold;
+    font-size: 1.5em;
 }
 
 .logo {
@@ -72,13 +83,13 @@ body {
 }
 
 .page-title {
-    font-size: 2em;
+    font-size: 2.5em;
     padding: 15px 0;
     align-self: flex-start;
 }
 
 .page-description {
-    font-size: 1em;
+    font-size: 1.5em;
     margin: 10px 0;
     align-self: flex-start;
 }

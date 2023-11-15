@@ -5,7 +5,7 @@
     align-items: flex-start;
 }
 
-.section-employees ul {
+.section-employees>ul {
     align-self: center;
     list-style: none;
     padding: 0;
@@ -19,23 +19,87 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: normal;
     border: 1px solid #ccc;
+    width: 450px;
     border-radius: 20px;
-    padding: 10px 25px;
+    padding: 20px;
     margin: 20px 20px;
+    font-size: 1.2rem;
 }
 
 .id-photo {
-    width: 160px;
-    height: 160px;
+    width: 180px;
+    height: 180px;
     border-radius: 10px;
     object-fit: cover;
     border: 1px solid #ccc;
-    margin-right: 10px;
 }
 
+.hidden-term {
+    display: none;
+}
+
+dd {
+    margin: 0;
+    padding: 5px 0;
+}
+
+.name {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.employee-details {
+    margin: 0 0 0 30px;
+    align-self: flex-start;
+}
 
 .employee-details dt {
     font-weight: bold;
+}
+
+.roles-list {
+    list-style-type: none;
+}
+
+.roles-list li {
+    display: inline;
+    font-style: italic;
+}
+
+.roles-list li:not(:last-child)::after {
+    content: ", ";
+}
+
+#email {
+    text-decoration: none;
+    color: #000;
+}
+
+#email:hover {
+    color: #007bff;
+}
+
+#email::before {
+    content: '\1F4E7';
+    padding-right: 3px;
+}
+
+#detail {
+    padding: 10px 0;
+    text-align: right;
+}
+
+#detail>a {
+    color: black;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+#detail>a:hover {
+    color: #007bff;
+    border: 3px solid #ccc;
 }

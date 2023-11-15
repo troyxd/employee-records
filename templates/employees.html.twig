@@ -20,20 +20,20 @@
             <li class="employee-container">
                 <img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.name }}">
                 <dl class="employee-details">
-                    <dt>Name</dt>
-                    <dd>{{ employee.name }}</dd>
-                    <dt>Function</dt>
+                    <dt class="hidden-term">Name</dt>
+                    <dd class="name">{{ employee.name }}</dd>
+                    <dt class="hidden-term">Function</dt>
                     <dd>
-                        <ul>
+                        <ul class="roles-list">
                             {% for role in employee.roles %}
                             <li>{{ role.name }}</li>
                             {% endfor %}
                         </ul>
                     </dd>
-                    <dt>Email</dt>
-                    <dd><a href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
-                    <dt>Detail</dt>
-                    <dd><a href="{{ path('employee_detail', {id: employee.id}) }}">Detail</a></dd>
+                    <dt class="hidden-term">Email</dt>
+                    <dd><a id="email" href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
+                    <dt class="hidden-term">Detail</dt>
+                    <dd id="detail"><a href="{{ path('employee_detail', {id: employee.id}) }}">View details</a></dd>
                 </dl>
             </li>
             {% endfor %}

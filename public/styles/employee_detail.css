@@ -1,11 +1,22 @@
-.employee-details {
-    display: flex;
-    flex-direction: column;
-    max-width: 1000px;
-    margin: 0 auto;
+.employee-container {
+    display: grid;
+    grid-template-rows: 300px 1fr;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: center;
     border: 1px solid #ccc;
-    padding: 10px;
-    position: relative;
+    width: 600px;
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin: 20px 20px;
+    font-size: 1.2rem;
+}
+
+.employee-details {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    margin: 20px 0 0 20px;
+    align-self: start;
 }
 
 .hidden-term {
@@ -13,39 +24,44 @@
 }
 
 .id-photo {
-    width: 180px;
-    height: 180px;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    width: 250px;
+    height: 250px;
+    align-self: center;
+    border-radius: 10px;
     object-fit: cover;
     border: 1px solid #ccc;
-    border-radius: 0;
-    position: absolute;
-    top: 10px;
-    left: 10px;
+    margin: 20px;
+}
+
+.name {
+    font-size: 1.8rem;
+    font-weight: bold;
     margin: 0;
 }
 
 .employee-details dt {
-    margin-left: 200px;
     font-weight: bold;
     padding: 5px 0;
 }
 
 .employee-details>dd {
-    margin-left: 200px;
+    margin: 0;
+    padding: 5px 0;
 }
 
-.definition-name {
-    font-size: 24px;
-    font-weight: bold;
+.roles-list {
+    list-style-type: none;
 }
 
-.definition-function ul {
-    margin-left: 10px;
+.roles-list li {
+    display: inline;
+    font-style: italic;
 }
 
-.definition-function ul li {
-    margin-left: 10px;
-    padding: 3px 0;
+.roles-list li:not(:last-child)::after {
+    content: ", ";
 }
 
 .term-contact {
@@ -97,13 +113,10 @@
     text-decoration: none;
 }
 
-.definition-contact + dt {
-    display: none;
-}
-
 .def-link {
+    text-align: right;
     margin: 3px 3px;
-    padding: 3px 0;
+    padding: 10px 0;
 }
 
 .def-link a {
@@ -123,6 +136,8 @@
     padding: 0 2px;
 }
 
-.description-term {
-    margin-left: 10px;
+#description {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+    margin-top: 10px;
 }

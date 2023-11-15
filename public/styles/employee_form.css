@@ -1,0 +1,45 @@
+.employee-form {
+    width: 600px;
+    margin: auto;
+}
+
+.form-label {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-control {
+    font-size: 1.2rem;
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.form-check {
+    font-size: 1.3rem;
+    margin-right: 10px;
+    margin-top: 8px;
+}
+
+.btn {
+    font-size: 1.3rem;
+    align-self: flex-end;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}

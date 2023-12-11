@@ -1,0 +1,14 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Delete {{ employee.name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Delete employee</h1>
+    <p class="warning">Are you sure you want to permanently delete employee <q>{{ employee.name }}</q>?</p>
+    {{ form(form) }}
+{% endblock %}

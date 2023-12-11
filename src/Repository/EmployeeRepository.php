@@ -64,4 +64,10 @@ class EmployeeRepository extends ServiceEntityRepository
         $this->getEntityManager()->persist($employee);
         $this->getEntityManager()->flush();
     }
+
+    public function remove(Employee $employee): void
+    {
+        $this->getEntityManager()->remove($employee);
+        $this->getEntityManager()->flush();
+    }
 }

@@ -16,7 +16,7 @@ class DeleteType extends AbstractType
             ->add('deleteButton', SubmitType::class, [
                 'label' => 'Delete',
                 'attr' => [
-                    'onClick' => "return confirm(\"Permanently remove this '{$options['entity']}'?\")",
+                    'onClick' => "return confirm(\"Permanently remove this {$options['entity']}?\")",
                 ]
 
             ])

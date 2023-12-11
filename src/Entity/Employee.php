@@ -77,7 +77,7 @@ class Employee
     #[ORM\OneToMany(mappedBy: 'employee', targetEntity: Account::class, orphanRemoval: true)]
     private Collection $accounts;
 
-    #[ORM\ManyToMany(targetEntity: Role::class, inversedBy: 'employees')]
+    #[ORM\ManyToMany(targetEntity: Role::class, inversedBy: 'employees', cascade: ['remove'])]
     private Collection $roles;
 
     public function __construct()

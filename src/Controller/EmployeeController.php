@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Form\DeleteType;
 use App\Repository\EmployeeRepository;
 use App\Repository\AccountRepository;
 use App\Entity\Employee;
@@ -146,6 +147,32 @@ class EmployeeController extends AbstractController
         $template = 'employee/edit.html.twig';
         return $this->render($template, [
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/delete', name: 'employee_delete', requirements: ['id' => '\d+'])]
+    public function deleteEmployee(Request $request, int $id): Response
+    {
+        $employee = $this->employeeRepository->find($id);
+        if ($employee === null) {
+            return $this->redirectToRoute('404_error');
+        }
+
+        $form = $this->createForm(DeleteType::class, [], [
+            'entity' => 'employee'
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->employeeRepository->remove($employee);
+
+            return $this->redirectToRoute('employee_list');
+        }
+
+        $template = 'employee/delete.html.twig';
+        return $this->render($template, [
+            'employee' => $employee,
+            'form' => $form
         ]);
     }
 

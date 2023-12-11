@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-<h1 class="page-title">Employee detail</h1>
+    <h1 class="page-title">Employee detail</h1>
     <div class="employee-container">
         <img class="id-photo" src="{{ employee.photo }}" alt="{{ employee.name }}">
         <dl class="employee-details">
@@ -41,6 +41,6 @@
             <dd class="def-link"><a id="edit_employee" href="{{ path('employee_edit', {id: employee.id}) }}">Edit employee</a></dd>
         </dl>
         <p id="description">{{ employee.description }}</p>
-
     </div>
+    <a id="delete" href="{{ path('employee_delete', {id: employee.id}) }}">Delete employee</a>
 {% endblock %}

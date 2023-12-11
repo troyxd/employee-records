@@ -50,7 +50,6 @@ class AccountController extends AbstractController
             return $this->redirectToRoute('404_error');
         }
 
-        // TODO create delete account form
         $form = $this->createForm(DeleteType::class, [], [
             'entity' => 'account'
         ]);

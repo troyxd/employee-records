@@ -48,7 +48,11 @@ table tbody tr:hover {
     background-color: white;
 }
 
-table tbody tr:hover a, table tbody tr:hover a::before {
+tbody tr:hover a::before {
+    visibility: visible;
+}
+
+.edit-icon>a:hover {
     visibility: visible;
 }
 
@@ -63,8 +67,8 @@ td {
     }
 }
 
-.page-content>a {
-    background-color: #007bff;
+.create-link {
+    background-color: #3498db;
     font-size: 1.2em;
     color: #fff;
     border: none;
@@ -75,4 +79,9 @@ td {
     margin: 20px 0;
     cursor: pointer;
 }
+
+.create-link:hover {
+    background-color: #2980b9;
+}
+
 

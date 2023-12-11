@@ -1,4 +1,4 @@
-.employee-form {
+.form {
     width: 600px;
     margin: auto;
 }
@@ -8,6 +8,11 @@
     font-size: 1.3rem;
     margin-bottom: 5px;
     font-weight: bold;
+}
+
+.form-label:not(.optional)::after {
+    content: "*";
+    color: #dc3545;
 }
 
 .form-group {
@@ -21,6 +26,13 @@
     width: 100%;
     padding: 5px;
     box-sizing: border-box;
+}
+
+
+.form-control select {
+    font-size: 1.2rem;
+    padding: 5px;
+    margin: 0 5px;
 }
 
 .form-check {
@@ -42,4 +54,15 @@
 
 .btn:hover {
     background-color: #2980b9;
+}
+
+.form-group ul {
+    color: #dc3545;
+    list-style: none;
+    padding: 0;
+}
+
+.form-group li::before {
+    content: "\26A0";
+    margin-right: 5px;
 }

@@ -4,12 +4,37 @@
 
 {% block stylesheets %}
     {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
 {% endblock %}
 
 {% block content %}
-    <h1 class="page-title">Create new account</h1>
+    <div class="form">
+        <h1 class="page-title">Create new account</h1>
 
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-    {{ form_end(form) }}
+        {{ form_start(form) }}
+
+        <div class="form-group">
+            {{ form_label(form.username, 'Username', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_errors(form.username, {'attr': {'class': 'error-message'}}) }}
+            {{ form_widget(form.username, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.password, 'Password', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_errors(form.password, {'attr': {'class': 'error-message'}}) }}
+            {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.expirationDate, 'Expiration date', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_errors(form.expirationDate, {'attr': {'class': 'error-message'}}) }}
+            {{ form_widget(form.expirationDate, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary'}}) }}
+        </div>
+
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

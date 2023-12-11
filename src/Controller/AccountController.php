@@ -13,8 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
 class AccountController extends AbstractController
 {
     public function __construct(
-        private AccountRepository $accountRepository,
-        private EntityManagerInterface $entityManager
+        private readonly AccountRepository $accountRepository,
     ) {}
 
     #[Route('/accounts/{id}/edit', name: 'account_edit', requirements: ['id' => '\d+'])]
@@ -30,8 +29,7 @@ class AccountController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $account = $form->getData();
-            $this->entityManager->persist($account);
-            $this->entityManager->flush();
+            $this->accountRepository->save($account);
             return $this->redirectToRoute('employee_accounts', [
                 'id' => $account->getEmployee()->getId()
             ]);

@@ -9,11 +9,12 @@ use App\Entity\Account;
 use App\Form\EmployeeType;
 use App\Form\AccountType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SearchType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Doctrine\ORM\EntityManagerInterface;
 
+#[Route('/employees')]
 class EmployeeController extends AbstractController
 {
     public function __construct(
@@ -21,9 +22,27 @@ class EmployeeController extends AbstractController
         private readonly AccountRepository $accountRepository
     ) {}
 
-    #[Route('/employees', name: 'employee_list')]
+    #[Route('/', name: 'newest_employees')]
+    public function listNewestEmployees(Request $request): Response
+    {
+        // TODO add search form to the homepage
+        $form = $this->createForm(SearchType::class);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $form->getData();
+        }
+        $amount = 3;
+        $employees = $this->employeeRepository->findNewestEmployees($amount);
+        return $this->render('index.html.twig', [
+            'employees' => $employees,
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/all', name: 'employee_list')]
     public function listAllEmployees(): Response
     {
+        // TODO add search form to employees page
         $employees = $this->employeeRepository->findAll();
         $template = 'employees.html.twig';
         return $this->render($template, [
@@ -32,7 +51,7 @@ class EmployeeController extends AbstractController
 
     }
 
-    #[Route('/employees/{id}', name: 'employee_detail', requirements: ['id' => '\d+'])]
+    #[Route('/{id}', name: 'employee_detail', requirements: ['id' => '\d+'])]
     public function employeeDetail(int $id): Response
     {
         $employee = $this->employeeRepository->find($id);
@@ -45,18 +64,7 @@ class EmployeeController extends AbstractController
         ]);
     }
 
-    #[Route('/', name: 'app_home')]
-    public function listNewestEmployees(): Response
-    {
-        $amount = 3;
-        $employees = $this->employeeRepository->findNewestEmployees($amount);
-        $template = 'index.html.twig';
-        return $this->render($template, [
-            'employees' => $employees
-        ]);
-    }
-
-    #[Route('/employees/{id}/accounts', name: 'employee_accounts', requirements: ['id' => '\d+'])]
+    #[Route('/{id}/accounts', name: 'employee_accounts', requirements: ['id' => '\d+'])]
     public function listEmployeeAccounts(int $id): Response
     {
         $employee = $this->employeeRepository->find($id);
@@ -69,7 +77,7 @@ class EmployeeController extends AbstractController
         ]);
     }
 
-    #[Route('/employees/new', name: 'employee_new')]
+    #[Route('/new', name: 'employee_new')]
     public function createNewEmployee(Request $request): Response
     {
         $employee = new Employee();
@@ -86,7 +94,7 @@ class EmployeeController extends AbstractController
         ]);
     }
 
-    #[Route('/employees/{id}/acccounts/new', name: 'account_new', requirements: ['id' => '\d+'])]
+    #[Route('/{id}/acccounts/new', name: 'account_new', requirements: ['id' => '\d+'])]
     public function createNewEmployeeAccount(Request $request, int $id): Response
     {
         $employee = $this->employeeRepository->find($id);
@@ -112,7 +120,7 @@ class EmployeeController extends AbstractController
         ]);
     }
 
-    #[Route('/employees/{id}/edit', name: 'employee_edit', requirements: ['id' => '\d+'])]
+    #[Route('/{id}/edit', name: 'employee_edit', requirements: ['id' => '\d+'])]
     public function editEmployeeDetails(Request $request, int $id): Response
     {
         $employee = $this->employeeRepository->find($id);

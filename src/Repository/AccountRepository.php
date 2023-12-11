@@ -23,10 +23,15 @@ class AccountRepository extends ServiceEntityRepository
 
     public function save(Account $account): void
     {
-        $this->_em->persist($account);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($account);
+        $this->getEntityManager()->flush();
     }
 
+    public function remove(Account $account): void
+    {
+        $this->getEntityManager()->remove($account);
+        $this->getEntityManager()->flush();
+    }
 //    /**
 //     * @return Account[] Returns an array of Account objects
 //     */
@@ -39,8 +44,8 @@ class AccountRepository extends ServiceEntityRepository
 //            ->getQuery()
 //            ->getResult()
 //        ;
-//    }
 
+//    }
 //    public function findOneBySomeField($value): ?Account
 //    {
 //        return $this->createQueryBuilder('a')

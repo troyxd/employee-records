@@ -58,4 +58,10 @@ class EmployeeRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function save(Employee $employee): void
+    {
+        $this->getEntityManager()->persist($employee);
+        $this->getEntityManager()->flush();
+    }
 }

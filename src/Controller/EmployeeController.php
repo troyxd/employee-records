@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\EmployeeRepository;
+use App\Repository\AccountRepository;
 use App\Entity\Employee;
 use App\Entity\Account;
 use App\Form\EmployeeType;
@@ -16,8 +17,8 @@ use Doctrine\ORM\EntityManagerInterface;
 class EmployeeController extends AbstractController
 {
     public function __construct(
-        private EmployeeRepository $employeeRepository,
-        private EntityManagerInterface $entityManager
+        private readonly EmployeeRepository $employeeRepository,
+        private readonly AccountRepository $accountRepository
     ) {}
 
     #[Route('/employees', name: 'employee_list')]
@@ -76,8 +77,7 @@ class EmployeeController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $employee = $form->getData();
-            $this->entityManager->persist($employee);
-            $this->entityManager->flush();
+            $this->employeeRepository->save($employee);
             return $this->redirectToRoute('employee_list');
         }
 
@@ -100,8 +100,7 @@ class EmployeeController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $account = $form->getData();
-            $this->entityManager->persist($account);
-            $this->entityManager->flush();
+            $this->accountRepository->save($account);
             return $this->redirectToRoute('employee_accounts', [
                 'id' => $id
             ]);
@@ -126,8 +125,7 @@ class EmployeeController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $employee = $form->getData();
-            $this->entityManager->persist($employee);
-            $this->entityManager->flush();
+            $this->employeeRepository->save($employee);
             return $this->redirectToRoute('employee_detail', [
                 'id' => $id
             ]);

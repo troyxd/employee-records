@@ -21,6 +21,12 @@ class AccountRepository extends ServiceEntityRepository
         parent::__construct($registry, Account::class);
     }
 
+    public function save(Account $account): void
+    {
+        $this->_em->persist($account);
+        $this->_em->flush();
+    }
+
 //    /**
 //     * @return Account[] Returns an array of Account objects
 //     */

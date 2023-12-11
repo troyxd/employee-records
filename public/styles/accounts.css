@@ -30,34 +30,16 @@ table tbody tr:hover {
     background-color: #e0e0e0;
 }
 
-.edit-icon>a::before {
-    content: "\270D";
-    visibility: hidden;
-    font-size: 1.5em;
+td {
+    padding: 8px;
 }
 
-.edit-icon>a {
-    visibility: hidden;
-    text-decoration: none;
+.actions>a {
     color: black;
 }
 
-.edit-icon {
-    padding: 0;
-    text-align: center;
-    background-color: white;
-}
-
-tbody tr:hover a::before {
-    visibility: visible;
-}
-
-.edit-icon>a:hover {
-    visibility: visible;
-}
-
-td {
-    padding: 8px;
+.actions>a:hover {
+    color: #007bff;
 }
 
 @media (max-width: 600px) {
@@ -84,4 +66,6 @@ td {
     background-color: #2980b9;
 }
 
-
+#password {
+    -webkit-text-security: disc;
+}

@@ -1,0 +1,14 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Delete account{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Delete Account</h1>
+    <p class="warning">Are you sure you want to permanently delete this account?</p>
+    {{ form(form) }}
+{% endblock %}

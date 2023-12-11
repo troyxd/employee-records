@@ -26,11 +26,11 @@
                 {% for account in employee.accounts %}
                     <tr>
                         <td>{{ account.username }}</td>
-                        <td>{{ account.password }}</td>
+                        <td id="password">{{ account.password }}</td>
                         <td>{{ account.getFormatedExpirationDate() }}</td>
-                        <td class="edit-icon">
+                        <td class="actions">
                             <a href="{{ path('account_edit', {id: account.id}) }}">Edit</a>
-                            <a href="{{ path('acount_delete', {id: account.id}) }}">Delete</a>
+                            <a href="{{ path('account_delete', {id: account.id}) }}">Delete</a>
                         </td>
                     </tr>
                 {% endfor %}

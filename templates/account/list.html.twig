@@ -19,6 +19,7 @@
                     <th>Username</th>
                     <th>Password</th>
                     <th>Expiration date</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -27,7 +28,10 @@
                         <td>{{ account.username }}</td>
                         <td>{{ account.password }}</td>
                         <td>{{ account.getFormatedExpirationDate() }}</td>
-                        <td class="edit-icon"><a href="{{ path('account_edit', {id: account.id}) }}">Edit</a></td>
+                        <td class="edit-icon">
+                            <a href="{{ path('account_edit', {id: account.id}) }}">Edit</a>
+                            <a href="{{ path('acount_delete', {id: account.id}) }}">Delete</a>
+                        </td>
                     </tr>
                 {% endfor %}
             </table>

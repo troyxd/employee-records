@@ -37,7 +37,8 @@ class AccountController extends AbstractController
             ]);
         }
 
-        return $this->render('edit_account.html.twig', [
+        $template = 'account/edit.html.twig';
+        return $this->render($template, [
             'form' => $form,
         ]);
     }

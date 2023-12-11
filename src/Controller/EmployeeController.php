@@ -33,7 +33,9 @@ class EmployeeController extends AbstractController
         }
         $amount = 3;
         $employees = $this->employeeRepository->findNewestEmployees($amount);
-        return $this->render('index.html.twig', [
+
+        $template = 'index.html.twig';
+        return $this->render($template, [
             'employees' => $employees,
             'form' => $form
         ]);
@@ -44,7 +46,7 @@ class EmployeeController extends AbstractController
     {
         // TODO add search form to employees page
         $employees = $this->employeeRepository->findAll();
-        $template = 'employees.html.twig';
+        $template = 'employee/list.html.twig';
         return $this->render($template, [
             'employees' => $employees
         ]);
@@ -58,7 +60,7 @@ class EmployeeController extends AbstractController
         if ($employee === null) {
             return $this->redirectToRoute('404_error');
         }
-        $template = 'employee_detail.html.twig';
+        $template = 'employee/detail.html.twig';
         return $this->render($template, [
             'employee' => $employee
         ]);
@@ -71,7 +73,7 @@ class EmployeeController extends AbstractController
         if ($employee === null) {
             return $this->redirectToRoute('404_error');
         }
-        $template = 'accounts.html.twig';
+        $template = 'account/list.html.twig';
         return $this->render($template, [
             'employee' => $employee
         ]);
@@ -89,7 +91,8 @@ class EmployeeController extends AbstractController
             return $this->redirectToRoute('employee_list');
         }
 
-        return $this->render('new_employee.html.twig', [
+        $template = 'employee/create.html.twig';
+        return $this->render($template, [
             'form' => $form,
         ]);
     }
@@ -114,7 +117,8 @@ class EmployeeController extends AbstractController
             ]);
         }
 
-        return $this->render('new_account.html.twig', [
+        $template = 'account/create.html.twig';
+        return $this->render($template, [
             'form' => $form,
             'employee' => $employee
         ]);
@@ -139,7 +143,8 @@ class EmployeeController extends AbstractController
             ]);
         }
 
-        return $this->render('edit_employee.html.twig', [
+        $template = 'employee/edit.html.twig';
+        return $this->render($template, [
             'form' => $form,
         ]);
     }

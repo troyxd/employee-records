@@ -57,11 +57,12 @@ class Employee
     #[ORM\Column(length: 20, nullable: false)]
     private ?string $phoneNumber = null;
 
+    #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
     #[Assert\Length(
         max: 100,
         maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'
     )]
-    #[ORM\Column(length: 100, nullable: true)]
+    #[ORM\Column(length: 100, nullable: false)]
     private ?string $webpage = null;
 
     #[Assert\NotBlank(message: 'Description cannot be blank.')]

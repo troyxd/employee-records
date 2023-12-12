@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Api\Controller;
+
+use App\Api\Model\EmployeeDetailOutput;
+use App\Api\Model\EmployeeInput;
+use FOS\RestBundle\Controller\AbstractFOSRestController;
+use FOS\RestBundle\Controller\Annotations as Rest;
+use App\Api\Model\EmployeeBasicOutput;
+use App\Repository\EmployeeRepository;
+use App\Repository\AccountRepository;
+use App\Entity\Employee;
+use App\Entity\Account;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
+use Symfony\Component\Validator\ConstraintViolationListInterface;
+use Symfony\Component\Validator\ConstraintViolationInterface;
+
+class EmployeeController extends AbstractFOSRestController
+{
+    public function __construct(
+        private readonly EmployeeRepository $employeeRepository,
+        private readonly AccountRepository $accountRepository
+    ) {}
+
+    /**
+     * @return array{
+     *     'employees': EmployeeBasicOutput[],
+     *     '_url': array<string, string>
+     * }
+     */
+    #[Rest\Get('/employees', name: 'api_employees_list')]
+    #[Rest\View]
+    public function list(): array
+    {
+        $employees = array_map(
+            fn (Employee $employee) => EmployeeBasicOutput::fromEntity($employee, [
+                'PUT' => $this->generateUrl('api_employees_update', ['id' => $employee->getId()]),
+                'DELETE' => $this->generateUrl('api_employees_destroy', ['id' => $employee->getId()]),
+            ]),
+            $this->employeeRepository->findAll()
+        );
+
+        return [
+            'employees' => $employees,
+            '_url' => [
+                'POST' => $this->generateUrl('api_employees_create'),
+            ],
+        ];
+    }
+
+    #[Rest\Post('/employees', name: 'api_employees_create')]
+    #[ParamConverter('employeeInput', converter: 'fos_rest.request_body')]
+    #[Rest\View(statusCode: 201)]
+    public function create(EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput
+    {
+        if ($errors->count() > 0) {
+            throw new HttpException(400, message: implode("\n", array_map(
+                fn (ConstraintViolationInterface $constraintViolation) => $constraintViolation->getMessage(),
+                array(...$errors)
+            )));
+        }
+
+        $employee = $employeeInput->toEntity();
+        $this->employeeRepository->save($employee);
+
+        return EmployeeDetailOutput::fromEntity($employee, [
+            'PUT' => $this->generateUrl('api_employees_update', ['id' => $employee->getId()]),
+            'DELETE' => $this->generateUrl('api_employees_destroy', ['id' => $employee->getId()]),
+        ]);
+    }
+
+    #[Rest\Put('employees/{id}', name: 'api_employee_edit', requirements: ['id' => '\d+'])]
+    #[ParamConverter('employeeInput', converter: 'fos_rest.request_body')]
+    #[Rest\View(statusCode: 201)]
+    public function edit(int $id, EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput
+    {
+        $employee = $this->employeeRepository->find($id);
+
+        if ($employee === null) {
+            throw new HttpException(404, message: "Employee with given id doesn't exist.");
+        }
+        if ($errors->count() > 0) {
+            throw new HttpException(400, message: implode("\n", array_map(
+                fn (ConstraintViolationInterface $constraintViolation) => $constraintViolation->getMessage(),
+                array(...$errors)
+            )));
+        }
+
+        $employee = $employeeInput->toEntity($employee);
+        $this->employeeRepository->save($employee);
+        return EmployeeDetailOutput::self($employee, [
+            'POST' => $this->generateUrl('api_employees_create'),
+            'PUT' => $this->generateUrl('api_employees_update', ['id' => $category->getId()]),
+            'DELETE' => $this->generateUrl('api_categories_destroy', ['id' => $category->getId()]),
+        ]);
+
+    }
+
+}

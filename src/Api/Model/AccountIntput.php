@@ -19,16 +19,21 @@ class AccountIntput
         public string $password,
 
         #[Assert\NotBlank(message: 'The expiration date cannot be blank.')]
-        #[Assert\Type(
-            type: 'DateTimeInterface',
+        #[Assert\Regex(
+            pattern: '/^\d{4}-\d{2}-\d{2}$/',
             message: 'Date must be in the format YYYY-MM-DD.',
-        )]
-        #[Assert\GreaterThan(
-            value: 'today',
-            message: 'The expiration date must be in the future.',
         )]
         public string $expirationDate,
     ) {}
+
+    #[Assert\IsTrue(message: 'The expiration date must be in the future.')]
+    public function isExpirationDateInFuture(): bool
+    {
+        $expirationDate = new DateTime($this->expirationDate);
+        $now = new DateTime();
+
+        return $expirationDate > $now;
+    }
 
     public function toEntity(Account $account = new Account()): Account
     {

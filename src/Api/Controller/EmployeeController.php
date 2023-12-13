@@ -34,7 +34,7 @@ class EmployeeController extends AbstractFOSRestController
     {
         $employees = array_map(
             fn (Employee $employee) => EmployeeBasicOutput::fromEntity($employee, [
-                'PUT' => $this->generateUrl('api_employees_update', ['id' => $employee->getId()]),
+                'PUT' => $this->generateUrl('api_employees_edit', ['id' => $employee->getId()]),
                 'DELETE' => $this->generateUrl('api_employees_destroy', ['id' => $employee->getId()]),
             ]),
             $this->employeeRepository->findAll()
@@ -77,7 +77,7 @@ class EmployeeController extends AbstractFOSRestController
         $employee = $this->employeeRepository->find($id);
 
         if ($employee === null) {
-            throw new HttpException(404, message: "Employee with given id doesn't exist.");
+            throw new HttpException(404, message: "Employee with id:" . $id . " doesn't exist.");
         }
         if ($errors->count() > 0) {
             throw new HttpException(400, message: implode("\n", array_map(
@@ -88,10 +88,10 @@ class EmployeeController extends AbstractFOSRestController
 
         $employee = $employeeInput->toEntity($employee);
         $this->employeeRepository->save($employee);
-        return EmployeeDetailOutput::self($employee, [
+        return EmployeeDetailOutput::fromEntity($employee, [
             'POST' => $this->generateUrl('api_employees_create'),
-            'PUT' => $this->generateUrl('api_employees_update', ['id' => $category->getId()]),
-            'DELETE' => $this->generateUrl('api_categories_destroy', ['id' => $category->getId()]),
+            'PUT' => $this->generateUrl('api_employees_edit', ['id' => $employee->getId()]),
+            'DELETE' => $this->generateUrl('api_employees_destroy', ['id' => $employee->getId()]),
         ]);
 
     }

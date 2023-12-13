@@ -13,6 +13,7 @@ use App\Api\Model\AccountInput;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\ConstraintViolationInterface;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class AccountController extends AbstractFOSRestController
 {
@@ -27,7 +28,7 @@ class AccountController extends AbstractFOSRestController
      *     '_links': array<string, string>
      * }
      */
-    #[Rest\Get('/employee/{id}/accounts', name: 'api_accounts_list')]
+    #[Rest\Get('/employees/{id}/accounts', name: 'api_accounts_list')]
     #[Rest\View]
     public function listEmployeeAccounts(int $id): array
     {
@@ -47,15 +48,15 @@ class AccountController extends AbstractFOSRestController
         return [
             'accounts' => $accounts,
             '_links' => [
-                'POST' => $this->generateUrl('api_accounts_create'),
+                'POST' => $this->generateUrl('api_accounts_create', ['id' => $id]),
             ],
         ];
     }
 
-    #[Rest\Post('/employee/{id}/accounts', name: 'api_accounts_create')]
+    #[Rest\Post('/employees/{id}/accounts', name: 'api_accounts_create')]
     #[ParamConverter('accountInput', converter: 'fos_rest.request_body')]
     #[Rest\View(statusCode: 201)]
-    public function createEmployeeAccount(int $id, AccountIntput $accountIntput, ConstraintViolationListInterface $errors): AccountOutput
+    public function createEmployeeAccount(int $id, AccountIntput $accountInput, ConstraintViolationListInterface $errors): AccountOutput
     {
         $employee = $this->employeeRepository->find($id);
         if ($employee === null) {
@@ -69,7 +70,7 @@ class AccountController extends AbstractFOSRestController
             )));
         }
 
-        $account = $accountIntput->toEntity();
+        $account = $accountInput->toEntity();
         $employee->addAccount($account);
         $this->accountRepository->save($account);
 
@@ -80,10 +81,10 @@ class AccountController extends AbstractFOSRestController
     }
 
 
-    #[Rest\Put('/accounts/{id}', name: 'api_accounts_show', requirements: ['id' => '\d+'])]
+    #[Rest\Put('/accounts/{id}', name: 'api_accounts_update', requirements: ['id' => '\d+'])]
     #[ParamConverter('accountInput', converter: 'fos_rest.request_body')]
     #[Rest\View(statusCode: 201)]
-    public function update(int $id, AccountIntput $accountIntput, ConstraintViolationListInterface $errors): AccountOutput
+    public function update(int $id, AccountIntput $accountInput, ConstraintViolationListInterface $errors): AccountOutput
     {
         $account = $this->accountRepository->find($id);
 
@@ -98,7 +99,7 @@ class AccountController extends AbstractFOSRestController
             )));
         }
 
-        $account = $accountIntput->toEntity($account);
+        $account = $accountInput->toEntity($account);
         $this->accountRepository->save($account);
 
         return AccountOutput::fromEntity($account, [

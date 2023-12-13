@@ -13,6 +13,7 @@ use App\Entity\Employee;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\ConstraintViolationInterface;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class EmployeeController extends AbstractFOSRestController
 {
@@ -77,7 +78,7 @@ class EmployeeController extends AbstractFOSRestController
         ]);
     }
 
-    #[Rest\Put('employees/{id}', name: 'api_employee_update', requirements: ['id' => '\d+'])]
+    #[Rest\Put('employees/{id}', name: 'api_employees_update', requirements: ['id' => '\d+'])]
     #[ParamConverter('employeeInput', converter: 'fos_rest.request_body')]
     #[Rest\View(statusCode: 200)]
     public function update(int $id, EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput

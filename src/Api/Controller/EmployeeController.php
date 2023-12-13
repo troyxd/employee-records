@@ -64,7 +64,7 @@ class EmployeeController extends AbstractFOSRestController
         foreach ($employeeInput->roleIds as $roleId) {
             $roleEntity = $this->roleRepository->find($roleId);
             if ($roleEntity === null) {
-                throw new HttpException(400, message: "Role with id:" . $roleId . " doesn't exist.");
+                throw new HttpException(400, message: "Role with id:" . $roleId . " not found.");
             }
             $employee->addRole($roleEntity);
         }
@@ -109,7 +109,7 @@ class EmployeeController extends AbstractFOSRestController
     {
         $employee = $this->employeeRepository->find($id);
         if ($employee === null) {
-            throw new HttpException(404, message: "Employee with id:" . $id . " doesn't exist.");
+            throw new HttpException(404, message: "Employee with id:" . $id . " not found.");
         }
         $this->employeeRepository->remove($employee);
     }

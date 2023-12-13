@@ -2,10 +2,7 @@
 
 namespace App\Api\Model;
 
-use App\Entity\Account;
 use App\Entity\Employee;
-use App\Entity\Role;
-use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 class EmployeeInput
@@ -47,6 +44,13 @@ class EmployeeInput
         )]
         public string $phoneNumber,
 
+        #[Assert\NotBlank(message: 'Webpage cannot be blank.')]
+        #[Assert\Length(
+            max: 100,
+            maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'
+        )]
+        public string $webpage,
+
         #[Assert\NotBlank(message: 'Description cannot be blank.')]
         #[Assert\Length(
             min: 10,
@@ -55,14 +59,9 @@ class EmployeeInput
             maxMessage: 'Description cannot be longer than {{ limit }} characters long.',
         )]
         public string $description,
-        public Collection $accounts,
-        public Collection $roles,
 
-        #[Assert\Length(
-            max: 100,
-            maxMessage: 'Webpage cannot be longer than {{ limit }} characters long.'
-        )]
-        public ?string $webpage = null,
+        public array $roleIds,
+
     ) {}
     public function toEntity(Employee $employee = new Employee()): Employee
     {
@@ -72,12 +71,6 @@ class EmployeeInput
         $employee->setPhoneNumber($this->phoneNumber);
         $employee->setWebpage($this->webpage);
         $employee->setDescription($this->description);
-        foreach ($this->accounts as $account) {
-            $employee->addAccount($account);
-        }
-        foreach ($this->roles as $role) {
-            $employee->addRole($role);
-        }
         return $employee;
     }
 

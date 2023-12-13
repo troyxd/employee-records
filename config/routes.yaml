@@ -5,6 +5,8 @@ controllers:
     type: attribute
 
 api:
-    resource: ../src/Api/Controller/
+    resource:
+        path: ../src/Api/Controller/
+        namespace: App\Api\Controller
     prefix: /api
     type: attribute

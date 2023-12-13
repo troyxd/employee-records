@@ -4,13 +4,12 @@ namespace App\Api\Controller;
 
 use App\Api\Model\EmployeeDetailOutput;
 use App\Api\Model\EmployeeInput;
+use App\Repository\RoleRepository;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use FOS\RestBundle\Controller\Annotations as Rest;
 use App\Api\Model\EmployeeBasicOutput;
 use App\Repository\EmployeeRepository;
-use App\Repository\AccountRepository;
 use App\Entity\Employee;
-use App\Entity\Account;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\ConstraintViolationInterface;
@@ -19,7 +18,7 @@ class EmployeeController extends AbstractFOSRestController
 {
     public function __construct(
         private readonly EmployeeRepository $employeeRepository,
-        private readonly AccountRepository $accountRepository
+        private readonly RoleRepository $roleRepository,
     ) {}
 
     /**
@@ -42,7 +41,7 @@ class EmployeeController extends AbstractFOSRestController
 
         return [
             'employees' => $employees,
-            '_url' => [
+            '_links' => [
                 'POST' => $this->generateUrl('api_employees_create'),
             ],
         ];
@@ -61,6 +60,15 @@ class EmployeeController extends AbstractFOSRestController
         }
 
         $employee = $employeeInput->toEntity();
+
+        foreach ($employeeInput->roleIds as $roleId) {
+            $roleEntity = $this->roleRepository->find($roleId);
+            if ($roleEntity === null) {
+                throw new HttpException(400, message: "Role with id:" . $roleId . " doesn't exist.");
+            }
+            $employee->addRole($roleEntity);
+        }
+
         $this->employeeRepository->save($employee);
 
         return EmployeeDetailOutput::fromEntity($employee, [

@@ -3,7 +3,6 @@
 namespace App\Api\Model;
 
 use App\Entity\Employee;
-use Doctrine\Common\Collections\Collection;
 
 class EmployeeDetailOutput
 {
@@ -18,8 +17,7 @@ class EmployeeDetailOutput
         public string $phoneNumber,
         public string $webpage,
         public string $description,
-        public Collection $accounts,
-        public Collection $roles,
+        public array $roles,
         public array $_links,
     ) {}
 
@@ -28,6 +26,11 @@ class EmployeeDetailOutput
      */
     public static function fromEntity(Employee $entity, array $links): self
     {
+        $roles = [];
+        foreach ($entity->getRoles() as $role) {
+            $roles[] = $role->getName();
+        }
+
         return new self(
             $entity->getId(),
             $entity->getName(),
@@ -36,10 +39,7 @@ class EmployeeDetailOutput
             $entity->getPhoneNumber(),
             $entity->getWebpage(),
             $entity->getDescription(),
-            // TODO cycle through accounts and return accountoutput objects
-            $entity->getAccounts(),
-            // TODO cycle through roles and return roleoutput objects
-            $entity->getRoles(),
+            $roles,
             $links,
         );
     }

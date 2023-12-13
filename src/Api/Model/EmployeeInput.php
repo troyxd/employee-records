@@ -60,8 +60,19 @@ class EmployeeInput
         )]
         public string $description,
 
-        public array $roleIds,
-
+        #[Assert\Type(
+            type: 'array',
+            message: 'Roles must be an array.',
+        )]
+        #[Assert\All(
+            constraints: [
+                new Assert\Type(
+                    type: 'integer',
+                    message: 'Each role ID must be an integer.'
+                )
+            ]
+        )]
+        public array $roles,
     ) {}
     public function toEntity(Employee $employee = new Employee()): Employee
     {

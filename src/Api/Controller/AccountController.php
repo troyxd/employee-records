@@ -70,9 +70,8 @@ class AccountController extends AbstractFOSRestController
         }
 
         $account = $accountIntput->toEntity();
-        $account->setEmployee($employee);
-        $this->accountRepository->save($account);
         $employee->addAccount($account);
+        $this->accountRepository->save($account);
 
         return AccountOutput::fromEntity($account, [
             'PUT' => $this->generateUrl('api_accounts_update', ['id' => $account->getId()]),

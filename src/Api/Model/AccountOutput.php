@@ -26,7 +26,7 @@ class AccountOutput
             $account->getId(),
             $account->getUsername(),
             $account->getPassword(),
-            $account->getExpirationDate(),
+            $account->getExpirationDate()->format('Y-m-d'),
             $links,
         );
     }

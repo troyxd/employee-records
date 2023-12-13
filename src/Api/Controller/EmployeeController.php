@@ -79,7 +79,7 @@ class EmployeeController extends AbstractFOSRestController
 
     #[Rest\Put('employees/{id}', name: 'api_employee_edit', requirements: ['id' => '\d+'])]
     #[ParamConverter('employeeInput', converter: 'fos_rest.request_body')]
-    #[Rest\View(statusCode: 201)]
+    #[Rest\View(statusCode: 200)]
     public function edit(int $id, EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput
     {
         $employee = $this->employeeRepository->find($id);

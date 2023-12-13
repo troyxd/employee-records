@@ -4,6 +4,8 @@ namespace App\Api\Model;
 
 use App\Entity\Account;
 use Symfony\Component\Validator\Constraints as Assert;
+use DateTime;
+
 class AccountIntput
 {
     public function __construct(
@@ -32,7 +34,7 @@ class AccountIntput
     {
         $account->setUsername($this->username);
         $account->setPassword($this->password);
-        $account->setExpirationDate();
+        $account->setExpirationDate(new DateTime($this->expirationDate));
         return $account;
     }
 }

@@ -33,7 +33,7 @@ class EmployeeController extends AbstractFOSRestController
     {
         $employees = array_map(
             fn (Employee $employee) => EmployeeBasicOutput::fromEntity($employee, [
-                'PUT' => $this->generateUrl('api_employees_edit', ['id' => $employee->getId()]),
+                'PUT' => $this->generateUrl('api_employees_update', ['id' => $employee->getId()]),
                 'DELETE' => $this->generateUrl('api_employees_delete', ['id' => $employee->getId()]),
             ]),
             $this->employeeRepository->findAll()
@@ -77,10 +77,10 @@ class EmployeeController extends AbstractFOSRestController
         ]);
     }
 
-    #[Rest\Put('employees/{id}', name: 'api_employee_edit', requirements: ['id' => '\d+'])]
+    #[Rest\Put('employees/{id}', name: 'api_employee_update', requirements: ['id' => '\d+'])]
     #[ParamConverter('employeeInput', converter: 'fos_rest.request_body')]
     #[Rest\View(statusCode: 200)]
-    public function edit(int $id, EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput
+    public function update(int $id, EmployeeInput $employeeInput, ConstraintViolationListInterface $errors): EmployeeDetailOutput
     {
         $employee = $this->employeeRepository->find($id);
 
@@ -98,7 +98,7 @@ class EmployeeController extends AbstractFOSRestController
         $this->employeeRepository->save($employee);
         return EmployeeDetailOutput::fromEntity($employee, [
             'POST' => $this->generateUrl('api_employees_create'),
-            'PUT' => $this->generateUrl('api_employees_edit', ['id' => $employee->getId()]),
+            'PUT' => $this->generateUrl('api_employees_update', ['id' => $employee->getId()]),
             'DELETE' => $this->generateUrl('api_employees_delete', ['id' => $employee->getId()]),
         ]);
     }

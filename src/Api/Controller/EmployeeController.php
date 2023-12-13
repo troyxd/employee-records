@@ -111,6 +111,15 @@ class EmployeeController extends AbstractFOSRestController
         }
 
         $employee = $employeeInput->toEntity($employee);
+
+        foreach ($employeeInput->roles as $roleId) {
+            $roleEntity = $this->roleRepository->find($roleId);
+            if ($roleEntity === null) {
+                throw new HttpException(400, message: "Role with id:" . $roleId . " not found.");
+            }
+            $employee->addRole($roleEntity);
+        }
+
         $this->employeeRepository->save($employee);
         return EmployeeDetailOutput::fromEntity($employee, [
             'POST' => $this->generateUrl('api_employees_create'),

@@ -6,6 +6,7 @@ use App\Api\Model\AccountIntput;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use FOS\RestBundle\Controller\Annotations as Rest;
 use App\Repository\AccountRepository;
+use App\Repository\EmployeeRepository;
 use App\Entity\Account;
 use App\Api\Model\AccountOutput;
 use App\Api\Model\AccountInput;
@@ -17,24 +18,30 @@ class AccountController extends AbstractFOSRestController
 {
     public function __construct(
         private readonly AccountRepository $accountRepository,
+        private readonly EmployeeRepository $employeeRepository,
     ) {}
 
     /**
      * @return array{
      *     'accounts': AccountOutput[],
-     *     '_url': array<string, string>
+     *     '_links': array<string, string>
      * }
      */
-    #[Rest\Get('/accounts', name: 'api_accounts_list')]
+    #[Rest\Get('/employee/{id}/accounts', name: 'api_accounts_list')]
     #[Rest\View]
-    public function list(): array
+    public function listEmployeeAccounts(int $id): array
     {
+        $employee = $this->employeeRepository->find($id);
+        if ($employee === null) {
+            throw new HttpException(404, message: "Employee with id:" . $id . " not found.");
+        }
+
         $accounts = array_map(
             fn (Account $account) => AccountOutput::fromEntity($account, [
                 'PUT' => $this->generateUrl('api_accounts_update', ['id' => $account->getId()]),
                 'DELETE' => $this->generateUrl('api_accounts_delete', ['id' => $account->getId()]),
             ]),
-            $this->accountRepository->findAll()
+            $employee->getAccounts()->toArray()
         );
 
         return [
@@ -45,11 +52,16 @@ class AccountController extends AbstractFOSRestController
         ];
     }
 
-    #[Rest\Post('/accounts', name: 'api_accounts_create')]
+    #[Rest\Post('/employee/{id}/accounts', name: 'api_accounts_create')]
     #[ParamConverter('accountInput', converter: 'fos_rest.request_body')]
     #[Rest\View(statusCode: 201)]
-    public function create(AccountIntput $accountIntput, ConstraintViolationListInterface $errors): AccountOutput
+    public function createEmployeeAccount(int $id, AccountIntput $accountIntput, ConstraintViolationListInterface $errors): AccountOutput
     {
+        $employee = $this->employeeRepository->find($id);
+        if ($employee === null) {
+            throw new HttpException(404, message: "Employee with id:" . $id . " not found.");
+        }
+
         if ($errors->count() > 0) {
             throw new HttpException(400, message: implode("\n", array_map(
                 fn (ConstraintViolationInterface $constraintViolation) => $constraintViolation->getMessage(),
@@ -58,7 +70,9 @@ class AccountController extends AbstractFOSRestController
         }
 
         $account = $accountIntput->toEntity();
+        $account->setEmployee($employee);
         $this->accountRepository->save($account);
+        $employee->addAccount($account);
 
         return AccountOutput::fromEntity($account, [
             'PUT' => $this->generateUrl('api_accounts_update', ['id' => $account->getId()]),
@@ -106,6 +120,4 @@ class AccountController extends AbstractFOSRestController
 
         $this->accountRepository->remove($account);
     }
-
-
 }

@@ -24,7 +24,7 @@ class EmployeeController extends AbstractFOSRestController
     /**
      * @return array{
      *     'employees': EmployeeBasicOutput[],
-     *     '_url': array<string, string>
+     *     '_links': array<string, string>
      * }
      */
     #[Rest\Get('/employees', name: 'api_employees_list')]

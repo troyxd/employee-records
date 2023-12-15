@@ -3,6 +3,7 @@
 namespace App\Api\Model;
 
 use App\Entity\Employee;
+use JMS\Serializer\Annotation as Serializer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 class EmployeeInput
@@ -60,6 +61,7 @@ class EmployeeInput
         )]
         public string $description,
 
+        #[Serializer\Type('array<int>')]
         #[Assert\Type(
             type: 'array',
             message: 'Roles must be an array.',

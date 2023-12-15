@@ -101,7 +101,7 @@ class EmployeeController extends AbstractFOSRestController
         $employee = $this->employeeRepository->find($id);
 
         if ($employee === null) {
-            throw new HttpException(404, message: "Employee with id:" . $id . " doesn't exist.");
+            throw new HttpException(404, message: "Employee with id:" . $id . " not found.");
         }
         if ($errors->count() > 0) {
             throw new HttpException(400, message: implode("\n", array_map(

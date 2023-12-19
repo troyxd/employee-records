@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:8080/api
+
+### Employees
+
+GET {{baseUrl}}/employees
+Accept: application/json
+###
+
+GET {{baseUrl}}/employees/1
+Accept: application/json
+###
+
+POST {{baseUrl}}/employees
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Test api",
+  "photo": "http://testphoto",
+  "email": "testemail@email.com",
+  "phone_number": "123456789",
+  "webpage": "testwebpage.com",
+  "description": "test description test description test description test description test description test description test description ",
+  "roles": [1, 2]
+}
+###
+
+PUT {{baseUrl}}/employees/19
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "New test",
+  "photo": "http://testphoto2",
+  "email": "newemail@email.com",
+  "phone_number": "999999999",
+  "webpage": "testwebpage2.com",
+  "description": "test description test description test description test description test description test description test description ",
+  "roles": [1, 2]
+}
+###
+
+DELETE {{baseUrl}}/employees/19
+Accept: application/json
+
+
+### Accounts
+
+GET {{baseUrl}}/employees/1/accounts
+Accept: application/json
+###
+
+POST {{baseUrl}}/employees/1/accounts
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "Test account",
+  "password": "testpassword",
+  "expiration_date": "2024-12-12"
+}
+###
+
+DELETE {{baseUrl}}/accounts/10

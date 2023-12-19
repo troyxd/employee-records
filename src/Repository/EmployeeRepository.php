@@ -3,8 +3,10 @@
 namespace App\Repository;
 
 use App\Entity\Employee;
+use App\Filter\EmployeeFilter;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * @extends ServiceEntityRepository<Employee>
@@ -57,6 +59,11 @@ class EmployeeRepository extends ServiceEntityRepository
             ->setMaxResults($amount)
             ->getQuery()
             ->getResult();
+    }
+
+    public function findByFilter(EmployeeFilter $employeeFilter): Collection
+    {
+        return $this->matching($employeeFilter->getCriteria());
     }
 
     public function save(Employee $employee): void

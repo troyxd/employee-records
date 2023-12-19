@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Filter\EmployeeFilter;
 use App\Form\DeleteType;
 use App\Repository\EmployeeRepository;
 use App\Repository\AccountRepository;
@@ -26,27 +27,19 @@ class EmployeeController extends AbstractController
     #[Route('/', name: 'newest_employees')]
     public function listNewestEmployees(Request $request): Response
     {
-        // TODO add search form to the homepage
-        $form = $this->createForm(SearchType::class);
-        $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $form->getData();
-        }
         $amount = 3;
         $employees = $this->employeeRepository->findNewestEmployees($amount);
 
         $template = 'index.html.twig';
         return $this->render($template, [
             'employees' => $employees,
-            'form' => $form
         ]);
     }
 
     #[Route('/all', name: 'employee_list')]
-    public function listAllEmployees(): Response
+    public function listAllEmployees(EmployeeFilter $employeeFilter): Response
     {
-        // TODO add search form to employees page
-        $employees = $this->employeeRepository->findAll();
+        $employees = $this->employeeRepository->findByFilter($employeeFilter);
         $template = 'employee/list.html.twig';
         return $this->render($template, [
             'employees' => $employees

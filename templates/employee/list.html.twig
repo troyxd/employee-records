@@ -10,12 +10,12 @@
 {% block content %}
     <h1 class="page-title">Employees</h1>
     <p class="page-description">List and search employees</p>
-    <section class="search">
-    <!-- Placeholder for search form (to be implemented later) -->
-    </section>
     <section class="section-employees">
         <h2>Employees list</h2>
         <a id="new-link" href="{{ path('employee_new') }}">Create new employee</a>
+        {% if employees is empty %}
+        <p class="warning">No employees found</p>
+        {% endif %}
         <ul>
             {% for employee in employees %}
             <li class="employee-container">

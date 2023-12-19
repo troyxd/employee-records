@@ -42,6 +42,15 @@ td {
     color: #007bff;
 }
 
+#delete-link {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#delete-link:hover {
+    color: #dc3545;
+}
+
 @media (max-width: 600px) {
     table {
         width: 100%;

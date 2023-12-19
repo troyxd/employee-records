@@ -11,7 +11,6 @@ use App\Entity\Account;
 use App\Form\EmployeeType;
 use App\Form\AccountType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Form\Extension\Core\Type\SearchType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -68,8 +67,13 @@ class EmployeeController extends AbstractController
             return $this->redirectToRoute('404_error');
         }
         $template = 'account/list.html.twig';
+        $deleteUrls = [];
+        foreach ($employee->getAccounts() as $account) {
+            $deleteUrls[$account->getId()] = $this->generateUrl('api_accounts_delete', ['id' => $account->getId()]);
+        }
         return $this->render($template, [
-            'employee' => $employee
+            'employee' => $employee,
+            'deleteUrls' => $deleteUrls
         ]);
     }
 

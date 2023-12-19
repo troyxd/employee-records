@@ -2,41 +2,48 @@
 
 {% block title%}Employees list{% endblock %}
 
+{% block scripts %}
+    {{ parent() }}
+    <script defer src="{{ asset('scripts/delete_modal.js') }}"></script>
+{% endblock %}
+
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" type="text/css" href="{{ asset('styles/accounts.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('styles/delete_modal.css') }}">
 {% endblock %}
 
 {% block content %}
     <h1 class="page-title">Employee Accounts</h1>
     <section>
         {% if employee.accounts|length == 0 %}
-            <p>No accounts found.</p>
+        <p>No accounts found.</p>
         {% else %}
-            <table>
-                <thead>
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Expiration date</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for account in employee.accounts %}
                 <tr>
-                    <th>Username</th>
-                    <th>Password</th>
-                    <th>Expiration date</th>
-                    <th>Actions</th>
+                    <td>{{ account.username }}</td>
+                    <td id="password">{{ account.password }}</td>
+                    <td>{{ account.getFormatedExpirationDate() }}</td>
+                    <td class="actions">
+                        <a href="{{ path('account_edit', {id: account.id}) }}">Edit</a>
+                        <a id='delete-link' data-modal-target="#delete-modal" data-url="{{ deleteUrls[account.id] }}">Delete</a>
+                    </td>
                 </tr>
-                </thead>
-                <tbody>
-                {% for account in employee.accounts %}
-                    <tr>
-                        <td>{{ account.username }}</td>
-                        <td id="password">{{ account.password }}</td>
-                        <td>{{ account.getFormatedExpirationDate() }}</td>
-                        <td class="actions">
-                            <a href="{{ path('account_edit', {id: account.id}) }}">Edit</a>
-                            <a href="{{ path('account_delete', {id: account.id}) }}">Delete</a>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </table>
+            {% endfor %}
+        </table>
         {% endif %}
-
+        {% set vars = {'type': 'account'} %}
+        {% include 'partials/_delete_modal.html.twig' with vars %}
     </section>
     <a class="create-link" href="{{ path('account_new', {id: employee.id}) }}">Create New Account</a>
 {% endblock %}

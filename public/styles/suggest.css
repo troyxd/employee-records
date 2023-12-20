@@ -1,0 +1,27 @@
+#suggestion-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    background-color: #f1f1f1;
+    position: absolute;
+    max-height: 200px;
+    overflow-y: auto;
+    width: 200px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+#suggestion-list li {
+    color: black;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#suggestion-list li:hover {
+    background-color: #ddd;
+}
+
+#suggestion-list li mark {
+    font-weight: bold;
+    background-color: transparent;
+}

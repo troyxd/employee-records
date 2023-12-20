@@ -1,10 +1,15 @@
 {% extends 'layout.html.twig' %}
 
 {% block title %}{{ employee.name }}{% endblock %}
+{% block scripts %}
+    {{ parent() }}
+    <script defer src="{{ asset('scripts/delete_modal.js') }}"></script>
+{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/employee_detail.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('styles/delete_modal.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -40,5 +45,7 @@
         </dl>
         <p id="description">{{ employee.description }}</p>
     </div>
-    <a id="delete" href="{{ path('employee_delete', {id: employee.id}) }}">Delete employee</a>
+    <a id="delete" data-modal-target="#delete-modal" data-url="{{ deleteUrl }}">Delete employee</a>
+    {% set vars = {'type': 'employee'} %}
+    {% include 'partials/_delete_modal.html.twig' with vars %}
 {% endblock %}

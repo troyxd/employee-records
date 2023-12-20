@@ -149,6 +149,7 @@
     text-decoration: none;
     border: 1px solid #ccc;
     padding: 2px 2px;
+    cursor: pointer;
 }
 
 #delete:hover {

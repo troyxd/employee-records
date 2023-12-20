@@ -35,7 +35,7 @@ function openModal(modal, deleteUrl) {
         fetch(deleteUrl, {method: 'DELETE'})
             .then(() => {
                 closeModal(modal)
-                location.reload()
+                window.location.href = deleteButton.dataset.link;
             })
     })
 }

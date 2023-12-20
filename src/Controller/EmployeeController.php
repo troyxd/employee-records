@@ -55,7 +55,9 @@ class EmployeeController extends AbstractController
         }
         $template = 'employee/detail.html.twig';
         return $this->render($template, [
-            'employee' => $employee
+            'employee' => $employee,
+            'deleteUrl' => $this->generateUrl('api_employees_delete', ['id' => $id]),
+            'link' => $this->generateUrl('employee_list')
         ]);
     }
 
@@ -73,7 +75,8 @@ class EmployeeController extends AbstractController
         }
         return $this->render($template, [
             'employee' => $employee,
-            'deleteUrls' => $deleteUrls
+            'deleteUrls' => $deleteUrls,
+            'link' => $this->generateUrl('employee_accounts', ['id' => $id])
         ]);
     }
 

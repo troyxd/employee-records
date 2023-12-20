@@ -13,14 +13,13 @@
 <body>
 {% block header %}
 <header>
-    <img class="logo" src="{{ asset('images/logo.png') }}" alt="App logo">
-{#    TODO create dropdown menu for navigation#}
     <nav class="navbar">
         <ul class="nav-list">
             <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ path('employee_list') }}">Employees</a></li>
         </ul>
     </nav>
+    <img class="logo" src="{{ asset('images/logo.png') }}" alt="App logo">
     <form action="{{ path('employee_list') }}" method="get">
         <label for="search">Search employees</label>
         <input type="search" name="search" id="search" placeholder="Type in employee name">
